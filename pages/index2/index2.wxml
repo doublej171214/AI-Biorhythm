@@ -1,0 +1,37 @@
+<view class="container">
+  <!-- 标题区 -->
+  <view class="title">
+    <text class="title-text">我们的生活由三个主要周期控制：身体、情感和智力</text>
+  </view>
+
+  <!-- 生物节律图表区 -->
+  <view class="chart">
+    <ec-canvas id="biorhythm-chart" canvas-id="biorhythm-chart"></ec-canvas>
+  </view>
+
+  <!-- 数值状态面板 -->
+  <view class="status-panel">
+    <view class="status-card">
+      <text class="status-value" style="color: #07C160;">+30%</text>
+      <text class="status-label">体力</text>
+    </view>
+    <view class="status-card">
+      <text class="status-value" style="color: #FF4444;">-70%</text>
+      <text class="status-label">情绪</text>
+    </view>
+    <view class="status-card">
+      <text class="status-value" style="color: #07C160;">+70%</text>
+      <text class="status-label">智力</text>
+    </view>
+  </view>
+
+  <!-- 出生日期展示区 -->
+  <view class="birthdate">
+    <text class="birthdate-text">出生日期：2002/1/17</text>
+  </view>
+
+  <!-- 操作按钮区 -->
+  <view class="actions">
+    <button class="task-button" bindtap="createTask">制定今日任务</button>
+  </view>
+</view>
