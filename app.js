@@ -14,6 +14,10 @@ App({
     })
   },
   globalData: {
-    userInfo: null
+    userInfo: null,
+    physical: 0,
+    emotional: 0,
+    intellectual: 0,
+    average: 0
   }
 })

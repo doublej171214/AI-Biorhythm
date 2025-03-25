@@ -73,3 +73,9 @@
 .continue-button:active {
   transform: scale(0.98);
 }
+
+.lottie-canvas {
+  width: 300px;
+  height: 300px;
+  margin-bottom: 20px;
+}

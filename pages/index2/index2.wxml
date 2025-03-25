@@ -1,37 +1,78 @@
 <view class="container">
   <!-- 标题区 -->
   <view class="title">
-    <text class="title-text">我们的生活由三个主要周期控制：身体、情感和智力</text>
+    <text class="title-text" style="position: relative; left: 6rpx; top: 8rpx">机会总是留给有准备的人，但状态影响把握机会的程度。</text>
   </view>
 
   <!-- 生物节律图表区 -->
-  <view class="chart">
-    <ec-canvas id="biorhythm-chart" canvas-id="biorhythm-chart"></ec-canvas>
+  <view class="charts-box">
+    <qiun-wx-ucharts style="position: relative; left: -33rpx; top: -114rpx" 
+      type="line"
+      opts="{{opts}}"
+      chartData="{{chartData}}"
+      ontouch="{{true}}"
+    />
   </view>
 
-  <!-- 数值状态面板 -->
-  <view class="status-panel">
-    <view class="status-card">
-      <text class="status-value" style="color: #07C160;">+30%</text>
-      <text class="status-label">体力</text>
+  <!-- 状态面板 -->
+  <view class="status-panel" style="display: flex; flex-direction: column; align-items: center; margin: 20rpx 0; position: relative; left: -6rpx; top: -260rpx; width: 740rpx; box-sizing: border-box">
+    <view class="status-item-wrapper" style="background-color: rgba(0, 128, 0, 0.1); border-radius: 15rpx; padding: 15rpx; margin-bottom: 15rpx; width: 95%; height: 81rpx; display: block; box-sizing: border-box">
+      <button 
+        class="status-item" 
+        hover-class="button-hover" 
+        bindtap="togglePhysical" 
+        style="display: flex; justify-content: space-between; align-items: center; background-color: {{isPhysicalClicked ? (showPhysical ? '#07C160' : '#999999') : '#999999'}}; border-radius: 10rpx; box-shadow: 0 4rpx 8rpx rgba(0,0,0,0.2); padding: 10rpx; width: 150rpx; box-sizing: border-box; border: none; line-height: 1; margin: 0;">
+        <text style="font-size: 28rpx; color: white;">{{biorhythms.physical}}</text>
+        <text style="font-size: 28rpx; margin-left: 10rpx; color: white;">体能</text>
+        <text style="font-size: 28rpx; margin-left: 10rpx; color: white;">| </text>
+      </button>
+      <text style="font-size: 28rpx; margin-left: 10rpx; color: rgb(0, 0, 0); position: relative; left: 141rpx; top: -41rpx">{{explanations.physical}}</text>
     </view>
-    <view class="status-card">
-      <text class="status-value" style="color: #FF4444;">-70%</text>
-      <text class="status-label">情绪</text>
+    <view class="status-item-wrapper" style="background-color: rgba(255, 165, 0, 0.1); border-radius: 15rpx; padding: 15rpx; margin-bottom: 15rpx; width: 95%; height: 81rpx; display: block; box-sizing: border-box">
+      <button 
+        class="status-item" 
+        hover-class="button-hover" 
+        bindtap="toggleEmotional" 
+        style="display: flex; justify-content: space-between; align-items: center; background-color: {{isEmotionalClicked ? (showEmotional ? '#FF9900' : '#999999') : '#999999'}}; border-radius: 10rpx; box-shadow: 0 4rpx 8rpx rgba(0,0,0,0.2); padding: 10rpx; width: 150rpx; box-sizing: border-box; border: none; line-height: 1; margin: 0;">
+        <text style="font-size: 28rpx; color: white;">{{biorhythms.emotional}}</text>
+        <text style="font-size: 28rpx; margin-left: 10rpx; color: white;">情绪</text>
+        <text style="font-size: 28rpx; margin-left: 10rpx; color: white;">| </text>
+      </button>
+      <text style="font-size: 28rpx; margin-left: 10rpx; color: rgb(0, 0, 0); position: relative; left: 141rpx; top: -39rpx">{{explanations.emotional}}</text>
     </view>
-    <view class="status-card">
-      <text class="status-value" style="color: #07C160;">+70%</text>
-      <text class="status-label">智力</text>
+    <view class="status-item-wrapper" style="background-color: rgba(0, 0, 255, 0.1); border-radius: 15rpx; padding: 15rpx; margin-bottom: 15rpx; width: 95%; height: 81rpx; display: block; box-sizing: border-box">
+      <button 
+        class="status-item" 
+        hover-class="button-hover" 
+        bindtap="toggleIntellectual" 
+        style="display: flex; justify-content: space-between; align-items: center; background-color: {{isIntellectualClicked ? (showIntellectual ? '#576B95' : '#999999') : '#999999'}}; border-radius: 10rpx; box-shadow: 0 4rpx 8rpx rgba(0,0,0,0.2); padding: 10rpx; width: 150rpx; box-sizing: border-box; border: none; line-height: 1; margin: 0;">
+        <text style="font-size: 28rpx; color: white;">{{biorhythms.intellectual}}</text>
+        <text style="font-size: 28rpx; margin-left: 10rpx; color: white;">智慧</text>
+        <text style="font-size: 28rpx; margin-left: 10rpx; color: white;">| </text>
+      </button>
+      <text style="font-size: 28rpx; margin-left: 10rpx; color: rgb(0, 0, 0); position: relative; left: 141rpx; top: -41rpx">{{explanations.intellectual}}</text>
+    </view>
+    <view class="status-item-wrapper" style="background-color: rgba(255, 0, 0, 0.1); border-radius: 15rpx; padding: 15rpx; width: 95%; height: 81rpx; display: block; box-sizing: border-box">
+      <button 
+        class="status-item" 
+        hover-class="button-hover" 
+        bindtap="toggleAverage" 
+        style="display: flex; justify-content: space-between; align-items: center; background-color: {{isAverageClicked ? (showAverage ? '#fc0000' : '#999999') : '#999999'}}; border-radius: 10rpx; box-shadow: 0 4rpx 8rpx rgba(0,0,0,0.2); padding: 10rpx; width: 150rpx; box-sizing: border-box; border: none; line-height: 1; margin: 0;">
+        <text style="font-size: 28rpx; color: white;">{{biorhythms.average}}</text>
+        <text style="font-size: 28rpx; margin-left: 10rpx; color: white;">平均</text>
+        <text style="font-size: 28rpx; margin-left: 10rpx; color: white;">| </text>
+      </button>
+      <text style="font-size: 28rpx; margin-left: 10rpx; color: rgb(0, 0, 0); position: relative; left: 141rpx; top: -45rpx">{{explanations.average}}</text>
     </view>
   </view>
 
-  <!-- 出生日期展示区 -->
-  <view class="birthdate">
-    <text class="birthdate-text">出生日期：2002/1/17</text>
-  </view>
-
-  <!-- 操作按钮区 -->
-  <view class="actions">
-    <button class="task-button" bindtap="createTask">制定今日任务</button>
+  <!-- 合并后的按钮容器，移动到页面底部 -->
+  <view class="button-container" style="display: flex; justify-content: space-between; align-items: center; margin-top: 20rpx; position: relative; left: 50rpx; top: -100rpx; width: 689rpx; height: 68rpx; box-sizing: border-box">
+    <view style="background-color: #03d159; padding: 10rpx; border-radius: 10rpx; height: 68rpx; display: block; box-sizing: border-box; width: 266rpx">
+      <picker mode="date" bindchange="onDateChange" style="width: 270rpx; height: 70rpx; display: block; box-sizing: border-box; left: 0rpx; top: -2rpx">
+        <text class="birthdate-text" style="position: relative; left: 40rpx; top: 5rpx; color: white">{{birthdate}}</text>
+      </picker>
+    </view>
+    <button class="task-button" bindtap="navigateToIndex3" style="width: 270rpx; display: block; box-sizing: border-box; left: -22rpx; top: 2rpx; position: relative; height: 68rpx">定制今日任务</button>
   </view>
 </view>

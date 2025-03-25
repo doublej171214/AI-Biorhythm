@@ -1,0 +1,35 @@
+<scroll-view scroll-y="true" style="height: 100vh; display: flex; flex-direction: column;">
+    <view class="container" style="flex: 1; display: flex; flex-direction: column; align-items: center;">
+      <view style="text-align: center; margin-top: 20rpx;">
+        <text style="font-size: 50rpx; font-weight: bold; color: #333; position: relative; left: 0rpx; top: 0rpx">AI评估与易经辅助决策</text>
+      </view>
+      <view style="text-align: center; margin-top: 10rpx;">
+        <text style="font-size: 28rpx; color: #666; position: relative; left: 0rpx; top: -75rpx">让科学和国学给你带来更好的生活</text>
+      </view>
+      <view class="charts">
+  <canvas style="position: relative; left: 0rpx; top: -99rpx; height: 493rpx; display: block; box-sizing: border-box; width: 750rpx;z-index: 0;" canvas-id="wUNJISwaNsLWcmYfYEnDmVrlZJwnIjQR" id="wUNJISwaNsLWcmYfYEnDmVrlZJwnIjQR" class="charts" bindtouchend="tap"/>
+</view>
+        <scroll-view scroll-y="true" style="margin-top: 20rpx; height: 427rpx; display: block; box-sizing: border-box; position: relative; left: 1rpx; top: -199rpx" scroll-into-view="{{scrollIntoView}}">
+            <view class="todos" style="width: 654rpx; height: 329rpx; display: block; box-sizing: border-box; position: relative; left: 0rpx; top: 0rpx">
+                <block wx:for="{{todos}}" wx:key="index">
+                    <input id="todo-{{index}}" type="text" placeholder="输入待办事项" value="{{item}}" data-index="{{index}}" bindinput="onTodoInput" />
+                </block>
+            </view>
+        </scroll-view>
+        <button class="ai-evaluate-button" bindtap="evaluateAI" disabled="{{isLoading}}" style="position: relative; left: -4rpx; top: -254rpx; width: 356rpx; height: 79rpx; display: flex; box-sizing: border-box">
+            {{isLoading ? '分析中...' : 'AI评估/易经决策'}}
+        </button>
+        <view class="evaluation-overlay" wx:if="{{showEvaluationResult}}" animation="{{animationData}}" style="background-color: #E0F7FA; z-index: 999;">
+            <view class="touch-control" style="height: 40rpx; display: flex; justify-content: center; align-items: center;" bindtouchstart="onTouchStart" bindtouchmove="onTouchMove" bindtouchend="onTouchEnd">
+                <image src="{{}}" style="width: 30rpx; height: 30rpx;" />
+            </view>
+            <scroll-view scroll-y="true" style="height: calc(100vh - 40rpx);">
+                <view class="result-container">
+                    <text style="font-size: 36rpx; color: #333; z-index: 999;">{{evaluationResult}}</text>
+                </view>
+            </scroll-view>
+        </view>
+
+    </view>
+</scroll-view>
+    

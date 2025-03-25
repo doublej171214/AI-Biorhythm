@@ -1,0 +1,249 @@
+/* 页面整体样式 */
+.container {
+  background-color: #F8F8F8;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20rpx;
+  height: 100%;
+}
+
+
+/* 标题模块样式 */
+.title-module {
+  text-align: center;
+  margin-bottom: 20rpx;
+}
+
+.charts {
+  width: 750rpx;
+  height: 500rpx;
+}
+
+.tag {
+  width: 60rpx;
+  height: 60rpx;
+  border-radius: 30rpx;
+  border: 2rpx solid #DDDDDD;
+  background-color: #F8F8F8;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-right: 15rpx;
+}
+.tag.selected {
+  border-color: #07C160;
+  background-color: #F0FFF5;
+}
+.tag-text {
+  font-family: 'PingFang SC', sans-serif;
+  font-size: 24rpx;
+  color: #666666;
+}
+.tag.selected .tag-text {
+  color: #07C160;
+}
+
+/* Lottie 动画模块样式 */
+.lottie-animation {
+  width: 600rpx;
+  height: 400rpx;
+  border-radius: 30rpx;
+  background-color: #F8D7DA;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+
+
+
+/* AI 评估按钮模块样式 */
+.ai-evaluate-button {
+  width: 100%;
+  height: 80rpx;
+  border-radius: 40rpx;
+  background-color: #7D56F4;
+  color: #FFFFFF;
+  font-family: 'PingFang SC', sans-serif;
+  font-weight: bold;
+  font-size: 32rpx;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 20rpx;
+}
+
+/* 评估结果模块样式 */
+.evaluation-results {
+  width: 90%;
+  margin: 20rpx auto;
+  padding: 20rpx;
+  background-color: #FFFFFF;
+  border-radius: 10rpx;
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.1);
+  font-size: 36rpx;
+  color: #333;
+  text-align: left;
+}
+.progress-bar {
+  height: 12rpx;
+  border-radius: 6rpx;
+  background-color: #E0E0E0;
+  margin-bottom: 10rpx;
+}
+.progress-bar > view {
+  height: 100%;
+  background-color: #07C160;
+  border-radius: 6rpx;
+}
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  margin-bottom: 20rpx;
+}
+
+.tag {
+  padding: 10rpx 20rpx;
+  margin: 10rpx;
+  border: 1rpx solid #ccc;
+  border-radius: 10rpx;
+}
+
+.tag.selected {
+  background-color: #07C160;
+  color: white;
+}
+
+
+
+.todos input {
+  /* 基础样式 */
+  width: 100%;
+  padding: 20rpx 24rpx;        /* 增大内边距 */
+  margin-bottom: 20rpx;
+  font-size: 30rpx;            /* 增大字体 */
+  color: #333;                 /* 输入文字颜色 */
+  background: #FFFFFF;
+  
+  /* 边框优化 */
+  border: 2rpx solid #E0E0E0;  /* 加粗边框 */
+  border-radius: 16rpx;        /* 增大圆角 */
+  transition: all 0.3s ease;   /* 添加过渡动画 */
+
+  /* 阴影效果 */
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.05);
+}
+
+/* 聚焦状态 */
+.todos input:focus {
+  outline: none;
+  border-color: #07C160;       /* 主题色边框 */
+  box-shadow: 0 4rpx 16rpx rgba(7, 193, 96, 0.15);
+}
+
+/* 提示文字样式 */
+.todos input::placeholder {
+  color: #BDBDBD;              /* 浅灰色提示文字 */
+  font-weight: 300;
+  letter-spacing: 0.5rpx;
+}
+
+/* 禁用状态（加载时） */
+.todos input[disabled] {
+  background: #F8F8F8;
+  opacity: 0.8;
+}
+
+/* 错误状态（可选） */
+.todos input.error {
+  border-color: #FF4D4F;
+  animation: shake 0.4s ease;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-8rpx); }
+  75% { transform: translateX(8rpx); }
+}
+
+.ai-evaluate-button {
+  padding: 20rpx;
+  background-color: #07C160;
+  color: white;
+  border-radius: 10rpx;
+  text-align: center;
+}
+
+.evaluation-results {
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.1);
+  min-height: 120rpx;
+  line-height: 1.6;
+}
+
+scroll-view {
+  height: 100vh;
+  overflow: hidden;
+}
+
+.evaluation-results {
+  margin-top: 20rpx;
+  padding: 20rpx;
+  background-color: #f8f8f8;
+  border-radius: 10rpx;
+}
+
+.todos {
+  /* 基础样式 */
+  width: 100%;
+  padding: 20rpx;
+  box-sizing: border-box;
+}
+
+.scroll-view {
+  height: 300rpx; /* 固定高度 */
+  overflow: hidden;
+}
+
+.result-container {
+  background-color: #FFFFFF;
+  padding: 20rpx;
+}
+
+text {
+  font-size: 36rpx;
+  color: #333;
+}
+
+.evaluation-overlay {
+  position: fixed;
+  bottom: -100vh; /* 初始位置在页面下方 */
+  left: 0;
+  right: 0;
+  height: 100vh;
+  background-color: rgba(255, 255, 255, 0.9);
+  z-index: 1000;
+  transition: transform 0.3s ease-in-out;
+}
+
+.evaluation-overlay.show {
+  transform: translateY(-100vh); /* 向上滑动显示 */
+}
+
+.result-container {
+  padding: 20rpx;
+}
+
+text {
+  font-size: 36rpx;
+  color: #333;
+}
+
+/* 主标题样式 */
+.main-title {
+  transition: all 0.3s ease;
+}
+.main-title:active {
+  transform: scale(0.98);
+}
+  
