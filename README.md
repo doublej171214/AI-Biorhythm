@@ -13,19 +13,15 @@
   - 基于**生物节律理论**，为用户了解自我提供支点；
   - 提供 **AI 决策支持**，帮助用户将内心 **51:49 的纠结**转化为明确的选择。
 
-> 📌 以上产品定位与功能描述源自项目内的产品介绍文档 [`AI生物节律.pptx`](AI生物节律.pptx)。
 
 ---
 
 ## 🖼️ 产品预览
 
 <p align="center">
-  <img src="docs/preview-1.png" width="280" alt="生物节律可视化界面" />
+  <img src="docs/preview-1.png" width="400" alt="生物节律可视化界面" />
   &nbsp;&nbsp;
-  <img src="docs/preview-2.png" width="360" alt="功能模块界面" />
-</p>
-<p align="center">
-  <img src="docs/preview-3.png" width="120" alt="应用图标" />
+  <img src="docs/preview-2.png" width="400" alt="功能模块界面" />
 </p>
 
 ---
@@ -99,12 +95,6 @@ AI-swjl/
 
 - 个人信息（姓名、生日、出生时辰、出生地）与生成的节律数据**采用本地存储**（`wx.setStorageSync`），详见 [pages/index1/index1.js](pages/index1/index1.js) 中的《隐私政策》。
 - 在使用 **AI 评估 / 命盘分析**功能时，相关生辰与节律数据会发送至 DeepSeek 接口用于生成结果，请知悉。
-
----
-
-## 📄 文档与素材
-
-- 产品设计与功能介绍：[`AI生物节律.pptx`](AI生物节律.pptx)（含产品定位、页面设计与功能模块截图）。
 
 ---
 
