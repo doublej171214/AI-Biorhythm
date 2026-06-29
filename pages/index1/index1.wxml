@@ -1,24 +1,29 @@
-<view class="container">
-  <!-- 顶部品牌区 -->
+<view class="container" style="height: 1450rpx; display: flex; box-sizing: border-box">
+  
   <view class="brand" style="position: relative; left: 1rpx; top: 49rpx">
-    <text class="brand-text">生物节律<text style="font-size: 50rpx; vertical-align: super;">AI</text></text>
-    <text class="subtitle">致力于让科学服务大众</text>
+    <text class="brand-text fade-in">生物节律<text style="font-size: 50rpx; vertical-align: super;">AI</text></text>
+    <view class="subtitle-container">
+      <view class="subtitle-wrapper">
+        <text class="subtitle slide-in-left">让健康选择从51:49的犹豫不决</text>
+        <text class="subtitle slide-in-right">进化为100:0的绝对掌控</text>
+      </view>
+    </view>
   </view>
 
-  <!-- Lottie动画区 -->
+  
   <canvas 
     type="2d" 
     id="lottie-canvas" 
-    class="lottie-canvas" style="position: relative; left: 2rpx; top: 131rpx; height: 1074rpx; display: block; box-sizing: border-box; width: 610rpx">
+    class="lottie-canvas" style="position: relative; left: 2rpx; top: 118rpx; height: 1083rpx; display: block; box-sizing: border-box; width: 610rpx">
   </canvas>
 
-  <!-- 中部隐私政策模块 -->
+  
   <view class="privacy">
-    <button class="privacy-button" bindtap="showPrivacyPolicy" style="position: relative; left: 0rpx; top: 368rpx; width: 291rpx; display: block; box-sizing: border-box; height: 72rpx">隐私政策</button>
+    <button class="privacy-button fade-in-up" bindtap="showPrivacyPolicy" style="position: relative; left: 0rpx; top: 352rpx; width: 291rpx; display: block; box-sizing: border-box; height: 72rpx">隐私政策</button>
   </view>
 
-  <!-- 底部操作按钮区 -->
+  
   <view class="actions" style="position: relative; left: 2rpx; top: -609rpx">
-    <button class="continue-button" bindtap="continue" style="position: relative; left: -3rpx; top: 537rpx; width: 295rpx; display: block; box-sizing: border-box; height: 75rpx">继续</button>
+    <button class="continue-button fade-in-up" bindtap="continue" style="position: relative; left: -2rpx; top: 537rpx; width: 322rpx; box-sizing: border-box; height: 100rpx; display: flex">继  续</button>
   </view>
 </view>

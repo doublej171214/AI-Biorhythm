@@ -1,4 +1,8 @@
-/**app.wxss**/
+
+page {
+  font-family: "Microsoft YaHei", "微软雅黑", sans-serif;
+}
+
 .container {
   height: 100%;
   display: flex;

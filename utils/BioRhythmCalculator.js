@@ -1,13 +1,13 @@
-// 在 /utils 目录下创建独立工具类文件
-// 文件路径：/utils/BioRhythmCalculator.js
+
+
 
 class DateCalculator {
   constructor(birthDate) {
-    this.birthDate = new Date(birthDate.replace(/-/g, '/')); // 兼容iOS日期格式
+    this.birthDate = new Date(birthDate.replace(/-/g, '/')); 
     this.today = new Date();
   }
 
-  // 计算存活天数
+  
   getTotalDays() {
     const timeDiff = this.today - this.birthDate;
     return Math.floor(timeDiff / (24 * 3600 * 1000));
@@ -24,7 +24,7 @@ class BioRhythm {
     };
   }
 
-  // 判断单个周期状态
+  
   _getCycleStatus(cycleLength) {
     const remainder = this.daysAlive % cycleLength;
     const halfCycle = cycleLength / 2;
@@ -38,7 +38,7 @@ class BioRhythm {
     };
   }
 
-  // 获取全部周期数据
+  
   getAllCycles() {
     return {
       physical: this._getCycleStatus(this.cycles.physical),
@@ -48,4 +48,4 @@ class BioRhythm {
   }
 }
 
-module.exports = { DateCalculator, BioRhythm }; // 导出类
+module.exports = { DateCalculator, BioRhythm }; 

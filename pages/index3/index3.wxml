@@ -1,34 +1,154 @@
 <scroll-view scroll-y="true" style="height: 100vh; display: flex; flex-direction: column;">
     <view class="container" style="flex: 1; display: flex; flex-direction: column; align-items: center;">
-      <view style="text-align: center; margin-top: 20rpx;">
-        <text style="font-size: 50rpx; font-weight: bold; color: #333; position: relative; left: 0rpx; top: 0rpx">AI评估与易经辅助决策</text>
-      </view>
+      <text class="title" style="position: relative; left: -82rpx; top: 2rpx; width: 545rpx; height: 68rpx; display: block; box-sizing: border-box; font-size: 50rpx">AI评估与决策</text>
+      
+      <image class="info-icon" src="/images/notion2.png" bindtap="showInfoModal" style="width: 45rpx; height: 45rpx; position: fixed; right: 20rpx; top: 39rpx; z-index: 100; left: 361rpx" animation="{{infoAnimationData}}" />
+      
       <view style="text-align: center; margin-top: 10rpx;">
-        <text style="font-size: 28rpx; color: #666; position: relative; left: 0rpx; top: -75rpx">让科学和国学给你带来更好的生活</text>
+        <text style="font-size: 28rpx; color: #666; position: relative; left: -122rpx; top: -77rpx">让科学和国学给你带来更好的生活</text>
       </view>
-      <view class="charts">
-  <canvas style="position: relative; left: 0rpx; top: -99rpx; height: 493rpx; display: block; box-sizing: border-box; width: 750rpx;z-index: 0;" canvas-id="wUNJISwaNsLWcmYfYEnDmVrlZJwnIjQR" id="wUNJISwaNsLWcmYfYEnDmVrlZJwnIjQR" class="charts" bindtouchend="tap"/>
-</view>
-        <scroll-view scroll-y="true" style="margin-top: 20rpx; height: 427rpx; display: block; box-sizing: border-box; position: relative; left: 1rpx; top: -199rpx" scroll-into-view="{{scrollIntoView}}">
-            <view class="todos" style="width: 654rpx; height: 329rpx; display: block; box-sizing: border-box; position: relative; left: 0rpx; top: 0rpx">
-                <block wx:for="{{todos}}" wx:key="index">
-                    <input id="todo-{{index}}" type="text" placeholder="输入待办事项" value="{{item}}" data-index="{{index}}" bindinput="onTodoInput" />
-                </block>
-            </view>
-        </scroll-view>
-        <button class="ai-evaluate-button" bindtap="evaluateAI" disabled="{{isLoading}}" style="position: relative; left: -4rpx; top: -254rpx; width: 356rpx; height: 79rpx; display: flex; box-sizing: border-box">
-            {{isLoading ? '分析中...' : 'AI评估/易经决策'}}
-        </button>
-        <view class="evaluation-overlay" wx:if="{{showEvaluationResult}}" animation="{{animationData}}" style="background-color: #E0F7FA; z-index: 999;">
-            <view class="touch-control" style="height: 40rpx; display: flex; justify-content: center; align-items: center;" bindtouchstart="onTouchStart" bindtouchmove="onTouchMove" bindtouchend="onTouchEnd">
-                <image src="{{}}" style="width: 30rpx; height: 30rpx;" />
-            </view>
-            <scroll-view scroll-y="true" style="height: calc(100vh - 40rpx);">
-                <view class="result-container">
-                    <text style="font-size: 36rpx; color: #333; z-index: 999;">{{evaluationResult}}</text>
-                </view>
-            </scroll-view>
+      
+      
+      <view class="biorhythm-bars" style="width: 641rpx; margin-top: -50rpx; margin-bottom: 20rpx; padding: 20rpx; background-color: #ffffff; border-radius: 15rpx; box-shadow: 0 2rpx 6rpx rgba(0, 0, 0, 0.1); position: relative; top: -79rpx; display: block; box-sizing: border-box; left: 0rpx; height: 525rpx">
+        <view style="font-size: 35rpx; font-weight: bold; color: #333; margin-bottom: 15rpx;">{{userName ? userName + '的今日状态' : '今日状态'}}</view>
+        
+        <view class="energy-bar" style="margin-bottom: 15rpx;">
+          <view style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 5rpx;">
+            <text style="font-size: 26rpx; color: #333;">体能</text>
+            <text style="font-size: 26rpx; color: #333;">{{biorhythms.physical}}</text>
+          </view>
+          <view style="width: 620rpx; height: 18rpx; background-color: #eee; border-radius: 9rpx; overflow: hidden; display: block; box-sizing: border-box">
+            <view style="width: {{biorhythms.physical}}%; height: 100%; background-color: #07C160; border-radius: 9rpx;"></view>
+          </view>
         </view>
+        
+        
+        <view class="energy-bar" style="margin-bottom: 15rpx;">
+          <view style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 5rpx;">
+            <text style="font-size: 26rpx; color: #333;">情绪</text>
+            <text style="font-size: 26rpx; color: #333;">{{biorhythms.emotional}}</text>
+          </view>
+          <view style="width: 100%; height: 18rpx; background-color: #eee; border-radius: 9rpx; overflow: hidden;">
+            <view style="width: {{biorhythms.emotional}}%; height: 100%; background-color: #FF9900; border-radius: 9rpx;"></view>
+          </view>
+        </view>
+        
+        
+        <view class="energy-bar" style="margin-bottom: 15rpx;">
+          <view style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 5rpx;">
+            <text style="font-size: 26rpx; color: #333;">智慧</text>
+            <text style="font-size: 26rpx; color: #333;">{{biorhythms.intellectual}}</text>
+          </view>
+          <view style="width: 100%; height: 18rpx; background-color: #eee; border-radius: 9rpx; overflow: hidden;">
+            <view style="width: {{biorhythms.intellectual}}%; height: 100%; background-color: #576B95; border-radius: 9rpx;"></view>
+          </view>
+        </view>
+        
+        
+        <view class="energy-bar" style="margin-bottom: 15rpx;">
+          <view style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 5rpx;">
+            <text style="font-size: 26rpx; color: #333;">精神</text>
+            <text style="font-size: 26rpx; color: #333;">{{biorhythms.spirit}}</text>
+          </view>
+          <view style="width: 100%; height: 18rpx; background-color: #eee; border-radius: 9rpx; overflow: hidden;">
+            <view style="width: {{biorhythms.spirit}}%; height: 100%; background-color: rgb(115, 119, 119); border-radius: 9rpx;"></view>
+          </view>
+        </view>
+        
+        
+        <view class="energy-bar" style="margin-bottom: 15rpx;">
+          <view style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 5rpx;">
+            <text style="font-size: 26rpx; color: #333;">美感</text>
+            <text style="font-size: 26rpx; color: #333;">{{biorhythms.aesthetics}}</text>
+          </view>
+          <view style="width: 100%; height: 18rpx; background-color: #eee; border-radius: 9rpx; overflow: hidden;">
+            <view style="width: {{biorhythms.aesthetics}}%; height: 100%; background-color: #73C0DE; border-radius: 9rpx;"></view>
+          </view>
+        </view>
+        
+        
+        <view class="energy-bar">
+          <view style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 5rpx;">
+            <text style="font-size: 26rpx; color: #333;">综合</text>
+            <text style="font-size: 26rpx; color: #333;">{{biorhythms.average}}</text>
+          </view>
+          <view style="width: 100%; height: 18rpx; background-color: #eee; border-radius: 9rpx; overflow: hidden;">
+            <view style="width: {{biorhythms.average}}%; height: 100%; background-color: #fc0000; border-radius: 9rpx;"></view>
+          </view>
+        </view>
+      </view>
+
+      <scroll-view scroll-y="true" style="margin-top: 20rpx; height: 427rpx; display: block; box-sizing: border-box; position: relative; left: 0rpx; top: -181rpx" scroll-into-view="{{scrollIntoView}}">
+          <view class="todos" style="width: 654rpx; height: 349rpx; display: block; box-sizing: border-box; position: relative; left: 0rpx; top: 0rpx">
+              <block wx:for="{{todos}}" wx:key="index">
+                  <input id="todo-{{index}}" type="text" placeholder="输入待办事项" value="{{item}}" data-index="{{index}}" bindinput="onTodoInput" />
+              </block>
+          </view>
+      </scroll-view>
+      <button class="ai-evaluate-button" bindtap="evaluateAI" disabled="{{isLoading}}" style="position: relative; left: 0rpx; top: -264rpx; width: 356rpx; height: 79rpx; display: flex; box-sizing: border-box">
+          AI评估/易经决策
+      </button>
+      <view class="evaluation-overlay" wx:if="{{showEvaluationResult}}" animation="{{evaluationAnimationData}}" style="background-color: #F5F7FA; z-index: 999;">
+          <view class="touch-control" bindtouchstart="onTouchStart" bindtouchmove="onTouchMove" bindtouchend="onTouchEnd">
+              <image src="/images/{{currentTranslateY === -screenHeight ? 'down.png' : 'up.png'}}" style="width: 66rpx; height: 52rpx; display: block; box-sizing: border-box" />
+          </view>
+          <scroll-view scroll-y="true" style="height: calc(100vh - 64rpx); background-color: #F5F7FA;">
+              
+              <view class="result-container">
+                  
+                  <block wx:if="{{parsedTasks.length > 0 && showResultContent}}">
+                      <view class="result-header">
+                          <text class="result-title">AI评估结果</text>
+                      </view>
+                      
+                      
+                      <block wx:for="{{parsedTasks}}" wx:key="index" wx:for-item="task">
+                          <view class="task-card">
+                              
+                              <view class="task-title">
+                                <view class="task-number">任务 {{index + 1}}</view> 
+                                <view class="task-todo-item">{{task.todoItem}}</view> 
+                              </view>
+                              
+                              
+                              <view class="module-container">
+                                  
+                                  <block wx:for="{{task.modules}}" wx:key="moduleIndex" wx:for-item="module" wx:for-index="moduleIndex">
+                                      <view class="module-card" style="border-left-color: {{moduleColors[moduleIndex]}}">
+                                          <view class="module-header" style="color: {{moduleColors[moduleIndex]}}">
+                                              <text class="module-title">{{module.title}}</text>
+                                          </view>
+                                          <view class="module-content">
+                                              
+                                              <text class="module-content-text {{moduleIndex === 0 ? 'module-content-first' : ''}} {{moduleIndex === 3 ? 'italic-text' : ''}}">{{module.content}}</text>
+                                          </view>
+                                      </view>
+                                  </block>
+                              </view>
+                          </view>
+                      </block>
+                  </block>
+                  
+                  
+                  <block wx:else>
+                      <view class="loading-container">
+                          <view class="loading-header">
+                              <text class="loading-title">正在生成评估结果</text>
+                          </view>
+                          <view class="loading-progress-container">
+                              <view class="loading-progress-track">
+                                  <view class="loading-progress-bar" style="width: {{progressPercent}}%"></view>
+                              </view>
+                              <view class="progress-text">{{progressPercent.toFixed(0)}}</view>
+                          </view>
+                          <view class="loading-tips">
+                          </view>
+                      </view>
+                      <text class="original-text" wx:if="{{!isLoading && !showResultContent}}">{{evaluationResult}}</text>
+                  </block>
+              </view>
+          </scroll-view>
+      </view>
 
     </view>
 </scroll-view>

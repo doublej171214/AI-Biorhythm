@@ -1,0 +1,4 @@
+{
+  "usingComponents":{
+    "qiun-wx-ucharts": "/components/src/index"}
+}

@@ -1,78 +1,144 @@
-<view class="container">
-  <!-- 标题区 -->
-  <view class="title">
-    <text class="title-text" style="position: relative; left: 6rpx; top: 8rpx">机会总是留给有准备的人，但状态影响把握机会的程度。</text>
-  </view>
-
-  <!-- 生物节律图表区 -->
-  <view class="charts-box">
-    <qiun-wx-ucharts style="position: relative; left: -33rpx; top: -114rpx" 
-      type="line"
-      opts="{{opts}}"
-      chartData="{{chartData}}"
-      ontouch="{{true}}"
-    />
-  </view>
-
-  <!-- 状态面板 -->
-  <view class="status-panel" style="display: flex; flex-direction: column; align-items: center; margin: 20rpx 0; position: relative; left: -6rpx; top: -260rpx; width: 740rpx; box-sizing: border-box">
-    <view class="status-item-wrapper" style="background-color: rgba(0, 128, 0, 0.1); border-radius: 15rpx; padding: 15rpx; margin-bottom: 15rpx; width: 95%; height: 81rpx; display: block; box-sizing: border-box">
-      <button 
-        class="status-item" 
-        hover-class="button-hover" 
-        bindtap="togglePhysical" 
-        style="display: flex; justify-content: space-between; align-items: center; background-color: {{isPhysicalClicked ? (showPhysical ? '#07C160' : '#999999') : '#999999'}}; border-radius: 10rpx; box-shadow: 0 4rpx 8rpx rgba(0,0,0,0.2); padding: 10rpx; width: 150rpx; box-sizing: border-box; border: none; line-height: 1; margin: 0;">
-        <text style="font-size: 28rpx; color: white;">{{biorhythms.physical}}</text>
-        <text style="font-size: 28rpx; margin-left: 10rpx; color: white;">体能</text>
-        <text style="font-size: 28rpx; margin-left: 10rpx; color: white;">| </text>
-      </button>
-      <text style="font-size: 28rpx; margin-left: 10rpx; color: rgb(0, 0, 0); position: relative; left: 141rpx; top: -41rpx">{{explanations.physical}}</text>
+<view class="container" style="width: 752rpx; display: flex; box-sizing: border-box">
+  <text class="title" style="position: relative; left: -206rpx; top: 22rpx; width: 270rpx; height: 68rpx; display: block; box-sizing: border-box; font-size: 50rpx">生物节律</text>
+  
+  
+  <view class="user-info-card" bindtap="navigateToIndex6" style="position: relative; top: 6rpx; width: 690rpx; background-color: #f7f8f1; border-radius: 15rpx; padding: 20rpx; box-shadow: 0 6rpx 16rpx rgba(0, 0, 0, 0.1); margin-bottom: 20rpx; display: flex; align-items: center; left: -3rpx; border: 1rpx solid rgba(0, 0, 0, 0.05);">
+    <view class="avatar-container" style="margin-right: 20rpx;">
+      <image class="avatar" src="{{userAvatar || '/images/normal.png'}}" mode="aspectFill" style="width: 80rpx; height: 80rpx; border-radius: 50%; box-shadow: 0 2rpx 6rpx rgba(0, 0, 0, 0.15);"></image>
     </view>
-    <view class="status-item-wrapper" style="background-color: rgba(255, 165, 0, 0.1); border-radius: 15rpx; padding: 15rpx; margin-bottom: 15rpx; width: 95%; height: 81rpx; display: block; box-sizing: border-box">
-      <button 
-        class="status-item" 
-        hover-class="button-hover" 
-        bindtap="toggleEmotional" 
-        style="display: flex; justify-content: space-between; align-items: center; background-color: {{isEmotionalClicked ? (showEmotional ? '#FF9900' : '#999999') : '#999999'}}; border-radius: 10rpx; box-shadow: 0 4rpx 8rpx rgba(0,0,0,0.2); padding: 10rpx; width: 150rpx; box-sizing: border-box; border: none; line-height: 1; margin: 0;">
-        <text style="font-size: 28rpx; color: white;">{{biorhythms.emotional}}</text>
-        <text style="font-size: 28rpx; margin-left: 10rpx; color: white;">情绪</text>
-        <text style="font-size: 28rpx; margin-left: 10rpx; color: white;">| </text>
-      </button>
-      <text style="font-size: 28rpx; margin-left: 10rpx; color: rgb(0, 0, 0); position: relative; left: 141rpx; top: -39rpx">{{explanations.emotional}}</text>
-    </view>
-    <view class="status-item-wrapper" style="background-color: rgba(0, 0, 255, 0.1); border-radius: 15rpx; padding: 15rpx; margin-bottom: 15rpx; width: 95%; height: 81rpx; display: block; box-sizing: border-box">
-      <button 
-        class="status-item" 
-        hover-class="button-hover" 
-        bindtap="toggleIntellectual" 
-        style="display: flex; justify-content: space-between; align-items: center; background-color: {{isIntellectualClicked ? (showIntellectual ? '#576B95' : '#999999') : '#999999'}}; border-radius: 10rpx; box-shadow: 0 4rpx 8rpx rgba(0,0,0,0.2); padding: 10rpx; width: 150rpx; box-sizing: border-box; border: none; line-height: 1; margin: 0;">
-        <text style="font-size: 28rpx; color: white;">{{biorhythms.intellectual}}</text>
-        <text style="font-size: 28rpx; margin-left: 10rpx; color: white;">智慧</text>
-        <text style="font-size: 28rpx; margin-left: 10rpx; color: white;">| </text>
-      </button>
-      <text style="font-size: 28rpx; margin-left: 10rpx; color: rgb(0, 0, 0); position: relative; left: 141rpx; top: -41rpx">{{explanations.intellectual}}</text>
-    </view>
-    <view class="status-item-wrapper" style="background-color: rgba(255, 0, 0, 0.1); border-radius: 15rpx; padding: 15rpx; width: 95%; height: 81rpx; display: block; box-sizing: border-box">
-      <button 
-        class="status-item" 
-        hover-class="button-hover" 
-        bindtap="toggleAverage" 
-        style="display: flex; justify-content: space-between; align-items: center; background-color: {{isAverageClicked ? (showAverage ? '#fc0000' : '#999999') : '#999999'}}; border-radius: 10rpx; box-shadow: 0 4rpx 8rpx rgba(0,0,0,0.2); padding: 10rpx; width: 150rpx; box-sizing: border-box; border: none; line-height: 1; margin: 0;">
-        <text style="font-size: 28rpx; color: white;">{{biorhythms.average}}</text>
-        <text style="font-size: 28rpx; margin-left: 10rpx; color: white;">平均</text>
-        <text style="font-size: 28rpx; margin-left: 10rpx; color: white;">| </text>
-      </button>
-      <text style="font-size: 28rpx; margin-left: 10rpx; color: rgb(0, 0, 0); position: relative; left: 141rpx; top: -45rpx">{{explanations.average}}</text>
+    <view class="info-text" style="flex: 1;">
+      <view style="display: flex; align-items: center; justify-content: space-between;">
+        <text class="name" style="font-size: 36rpx; font-weight: bold; display: block;">{{currentBirthday.name || '未设置姓名'}}</text>
+        <button class="share-btn" catchtap="takeScreenshot" style="width: 60rpx; height: 60rpx; padding: 0; margin: 0; display: flex; justify-content: center; align-items: center; background-color: transparent; border: none;">
+          <image src="/images/share.png" style="width: 45rpx; height: 45rpx; display: block; box-sizing: border-box;"></image>
+        </button>
+      </view>
+      <text class="date" style="font-size: 28rpx; color: #666; display: block; margin-top: 8rpx;">{{birthdate || '未设置生日'}}</text>
     </view>
   </view>
 
-  <!-- 合并后的按钮容器，移动到页面底部 -->
-  <view class="button-container" style="display: flex; justify-content: space-between; align-items: center; margin-top: 20rpx; position: relative; left: 50rpx; top: -100rpx; width: 689rpx; height: 68rpx; box-sizing: border-box">
+  
+  <view class="chart-container" style="position: relative; left: 0rpx; top: -2rpx">
+    
+    <image class="info-icon" src="/images/notion2.png" bindtap="showInfoModal" style="width: 45rpx; height: 45rpx; position: fixed; right: 20rpx; top: 33rpx; z-index: 100; left: 277rpx" animation="{{animationData}}" />
+    <view class="charts-box" style="position: relative; left: 0rpx; top: 72rpx">
+      <qiun-wx-ucharts style="position: relative; left: -22rpx; top: -110rpx" 
+        type="line"
+        opts="{{opts}}"
+        chartData="{{chartData}}"
+        ontouch="{{true}}"
+      />
+    </view>
+  </view>
+
+  
+  <view style="background-color: #f5f5f5; padding: 20rpx; margin: 20rpx 0; position: relative; left: 0rpx; top: -77rpx; width: 750rpx; box-sizing: border-box; display: block">
+    <text style="font-size: 40rpx; font-weight: bold; color: #333; position: relative; left: 24rpx; top: 0rpx">今日状态</text>
+  </view>
+
+  
+  <view class="status-panel" style="display: flex; flex-direction: column; align-items: center; margin: 20rpx 0; position: relative; left: 0rpx; top: -120rpx; width: 740rpx; box-sizing: border-box">
+    <scroll-view scroll-y="true" style="height: 360rpx; width: 741rpx; display: block; box-sizing: border-box; left: 0rpx; top: 0rpx" always-show-scrollbar="true">
+      <view class="status-item-wrapper" style="background-color: rgba(0, 128, 0, 0.1); border-radius: 15rpx; padding: 15rpx; margin-bottom: 15rpx; width: 95%; height: 81rpx; display: block; box-sizing: border-box">
+        <button 
+          class="status-item" 
+          hover-class="button-hover" 
+          bindtap="togglePhysical" 
+          style="display: flex; justify-content: space-between; align-items: center; background-color: {{isPhysicalClicked ? (showPhysical ? '#07C160' : '#999999') : '#999999'}}; border-radius: 10rpx; box-shadow: 0 4rpx 8rpx rgba(0,0,0,0.2); padding: 10rpx; width: 150rpx; box-sizing: border-box; border: none; line-height: 1; margin: 0; position: relative; left: 1rpx; top: 5rpx">
+          <text style="font-size: 24rpx; color: white;">{{biorhythms.physical}}</text>
+          <text style="font-size: 24rpx; margin-left: 10rpx; color: white;">体能</text>
+          <text style="font-size: 24rpx; margin-left: 10rpx; color: white;">{{trends.physical}}</text>
+        </button>
+        <text style="font-size: 26rpx; margin-left: 10rpx; color: rgb(0, 0, 0); position: relative; left:  150rpx; top: -41rpx">{{explanations.physical}}</text>
+      </view>
+      <view class="status-item-wrapper" style="background-color: rgba(255, 165, 0, 0.1); border-radius: 15rpx; padding: 15rpx; margin-bottom: 15rpx; width: 95%; height: 81rpx; display: block; box-sizing: border-box">
+        <button 
+          class="status-item" 
+          hover-class="button-hover" 
+          bindtap="toggleEmotional" 
+          style="display: flex; justify-content: space-between; align-items: center; background-color: {{isEmotionalClicked ? (showEmotional ? '#FF9900' : '#999999') : '#999999'}}; border-radius: 10rpx; box-shadow: 0 4rpx 8rpx rgba(0,0,0,0.2); padding: 10rpx; width: 150rpx; box-sizing: border-box; border: none; line-height: 1; margin: 0; position: relative; left: 1rpx; top: 5rpx">
+          <text style="font-size: 24rpx; color: white;">{{biorhythms.emotional}}</text>
+          <text style="font-size: 24rpx; margin-left: 10rpx; color: white;">情绪</text>
+          <text style="font-size: 24rpx; margin-left: 10rpx; color: white;">{{trends.emotional}}</text>
+        </button>
+        <text style="font-size: 26rpx; margin-left: 10rpx; color: rgb(0, 0, 0); position: relative; left:  150rpx; top: -41rpx">{{explanations.emotional}}</text>
+      </view>
+      <view class="status-item-wrapper" style="background-color: rgba(0, 0, 255, 0.1); border-radius: 15rpx; padding: 15rpx; margin-bottom: 15rpx; width: 95%; height: 81rpx; display: block; box-sizing: border-box">
+        <button 
+          class="status-item" 
+          hover-class="button-hover" 
+          bindtap="toggleIntellectual" 
+          style="display: flex; justify-content: space-between; align-items: center; background-color: {{isIntellectualClicked ? (showIntellectual ? '#576B95' : '#999999') : '#999999'}}; border-radius: 10rpx; box-shadow: 0 4rpx 8rpx rgba(0,0,0,0.2); padding: 10rpx; width: 150rpx; box-sizing: border-box; border: none; line-height: 1; margin: 0; position: relative; left: 1rpx; top: 5rpx">
+          <text style="font-size: 24rpx; color: white;">{{biorhythms.intellectual}}</text>
+          <text style="font-size: 24rpx; margin-left: 10rpx; color: white;">智慧</text>
+          <text style="font-size: 24rpx; margin-left: 10rpx; color: white;">{{trends.intellectual}}</text>
+        </button>
+        <text style="font-size: 26rpx; margin-left: 10rpx; color: rgb(0, 0, 0); position: relative; left:  150rpx; top: -41rpx">{{explanations.intellectual}}</text>
+      </view>
+      <view class="status-item-wrapper" style="background-color: rgba(255, 0, 0, 0.1); border-radius: 15rpx; padding: 15rpx; margin-bottom: 15rpx; width: 95%; height: 81rpx; display: block; box-sizing: border-box">
+        <button 
+          class="status-item" 
+          hover-class="button-hover" 
+          bindtap="toggleAverage" 
+          style="display: flex; justify-content: space-between; align-items: center; background-color: {{isAverageClicked ? (showAverage ? '#fc0000' : '#999999') : '#999999'}}; border-radius: 10rpx; box-shadow: 0 4rpx 8rpx rgba(0,0,0,0.2); padding: 10rpx; width: 150rpx; box-sizing: border-box; border: none; line-height: 1; margin: 0; position: relative; left: 1rpx; top: 5rpx">
+          <text style="font-size: 24rpx; color: white;">{{biorhythms.average}}</text>
+          <text style="font-size: 24rpx; margin-left: 10rpx; color: white;">综合</text>
+          <text style="font-size: 24rpx; margin-left: 10rpx; color: white;">{{trends.average}}</text>
+        </button>
+        <text style="font-size: 26rpx; margin-left: 10rpx; color: rgb(0, 0, 0); position: relative; left:  150rpx; top: -41rpx">{{explanations.average}}</text>
+      </view>
+      
+      <view class="status-item-wrapper" style="background-color: rgba(115, 119, 119, 0.1); border-radius: 15rpx; padding: 15rpx; margin-bottom: 15rpx; width: 95%; height: 81rpx; display: block; box-sizing: border-box">
+        <button 
+          class="status-item" 
+          hover-class="button-hover" 
+          bindtap="toggleSpirit" 
+          style="display: flex; justify-content: space-between; align-items: center; background-color: {{isSpiritClicked ? (showSpirit ? 'rgb(115, 119, 119)' : '#999999') : '#999999'}}; border-radius: 10rpx; box-shadow: 0 4rpx 8rpx rgba(0,0,0,0.2); padding: 10rpx; width: 150rpx; box-sizing: border-box; border: none; line-height: 1; margin: 0; position: relative; left: 1rpx; top: 5rpx">
+          <text style="font-size: 24rpx; color: white;">{{biorhythms.spirit}}</text>
+          <text style="font-size: 24rpx; margin-left: 10rpx; color: white;">精神</text>
+          <text style="font-size: 24rpx; margin-left: 10rpx; color: white;">{{trends.spirit}}</text>
+        </button>
+        <text style="font-size: 26rpx; margin-left: 10rpx; color: rgb(0, 0, 0); position: relative; left:  150rpx; top: -41rpx">{{explanations.spirit}}</text>
+      </view>
+      
+      <view class="status-item-wrapper" style="background-color: rgba(73, 192, 222, 0.1); border-radius: 15rpx; padding: 15rpx; margin-bottom: 15rpx; width: 95%; height: 81rpx; display: block; box-sizing: border-box">
+        <button 
+          class="status-item" 
+          hover-class="button-hover" 
+          bindtap="toggleAesthetics" 
+          style="display: flex; justify-content: space-between; align-items: center; background-color: {{isAestheticsClicked ? (showAesthetics ? '#73C0DE' : '#999999') : '#999999'}}; border-radius: 10rpx; box-shadow: 0 4rpx 8rpx rgba(0,0,0,0.2); padding: 10rpx; width: 150rpx; box-sizing: border-box; border: none; line-height: 1; margin: 0; position: relative; left: 1rpx; top: 5rpx">
+          <text style="font-size: 24rpx; color: white;">{{biorhythms.aesthetics}}</text>
+          <text style="font-size: 24rpx; margin-left: 10rpx; color: white;">美感</text>
+          <text style="font-size: 24rpx; margin-left: 10rpx; color: white;">{{trends.aesthetics}}</text>
+        </button>
+        <text style="font-size: 26rpx; margin-left: 10rpx; color: rgb(0, 0, 0); position: relative; left:  150rpx; top: -41rpx">{{explanations.aesthetics}}</text>
+      </view>
+    </scroll-view>
+  </view>
+
+  
+  <view style="height: 4rpx; background-color: #e0e0e0; width: 722rpx; position: relative; top: -64rpx; left: 0rpx; display: block; box-sizing: border-box"></view>
+
+  
+  <view class="button-container" style="display: flex; justify-content: space-between; align-items: center; margin-top: 20rpx; position: relative; left: 214rpx; top: -74rpx; width: 689rpx; height: 68rpx; box-sizing: border-box">
     <view style="background-color: #03d159; padding: 10rpx; border-radius: 10rpx; height: 68rpx; display: block; box-sizing: border-box; width: 266rpx">
       <picker mode="date" bindchange="onDateChange" style="width: 270rpx; height: 70rpx; display: block; box-sizing: border-box; left: 0rpx; top: -2rpx">
         <text class="birthdate-text" style="position: relative; left: 40rpx; top: 5rpx; color: white">{{birthdate}}</text>
       </picker>
     </view>
-    <button class="task-button" bindtap="navigateToIndex3" style="width: 270rpx; display: block; box-sizing: border-box; left: -22rpx; top: 2rpx; position: relative; height: 68rpx">定制今日任务</button>
+    <view style="display: flex; gap: 20rpx; justify-content: flex-end; width: 320rpx;">
+      <view bindtap="navigateToIndex3" style="width: 133rpx; display: flex; justify-content: center; align-items: center; box-sizing: border-box; height: 68rpx">
+        <image src="/images/AI-main.png" style="width: 60rpx; height: 60rpx; display: block; box-sizing: border-box; position: relative; left: -593rpx; top: 0rpx"></image>
+      </view>
+      <view bindtap="navigateToIndex5" style="width: 97rpx; display: flex; justify-content: center; align-items: center; box-sizing: border-box; height: 68rpx;">
+        <image src="/images/home.png" style="width: 89rpx; height: 81rpx; display: block; box-sizing: border-box; position: relative; top: 0rpx; left: -272rpx"></image>
+      </view>
+    </view>
   </view>
 </view>
+
+
+<canvas type="2d" id="shareCanvas" canvas-id="shareCanvas" style="width: 750rpx; height: 1450rpx; position: fixed; top: 0; left: 0; z-index: -1; opacity: 0;"></canvas>
+
+
+<view class="screenshot-tips" wx:if="{{showScreenshotTips}}" style="position: fixed; bottom: 30rpx; left: 50%; transform: translateX(-50%); background-color: rgba(0, 0, 0, 0.7); color: white; padding: 20rpx; border-radius: 10rpx; z-index: 999; font-size: 26rpx;">截图已保存到相册</view>

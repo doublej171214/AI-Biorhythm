@@ -1,0 +1,171 @@
+
+<scroll-view scroll-y="true" class="mp-scroll">
+  <view class="mp-container">
+
+    
+    <view class="mp-pagehead">
+      <text class="mp-pagetitle">命盘分析</text>
+      <text class="mp-pagesub">{{userName ? userName + ' 的玄机命盘' : '一窥你的玄机命盘'}}</text>
+    </view>
+
+    
+    <view class="mp-empty" wx:if="{{!hasBirthday}}">
+      <text class="mp-empty-emoji">🔮</text>
+      <text class="mp-empty-text">尚未录入生辰，无法为你排盘。</text>
+      <button class="mp-empty-btn" bindtap="goAddBirthday">去录入生日</button>
+    </view>
+
+    <block wx:if="{{hasBirthday}}">
+
+      
+      <view class="mp-card" wx:if="{{bazi}}">
+        <view class="mp-card-head">
+          <text class="mp-card-title">生辰八字 · 四柱排盘</text>
+          <text class="mp-card-tag">{{bazi.shengXiao}}年 · 日主{{bazi.dayMaster}}（{{bazi.dayMasterWuxing}}）</text>
+        </view>
+
+        <view class="bazi-grid">
+          <view class="bazi-col" wx:for="{{bazi.pillarList}}" wx:key="label" wx:for-item="col">
+            <view class="bazi-col-label">{{col.label}}</view>
+            <block wx:if="{{col.pillar}}">
+              <view class="bazi-char" style="background-color: {{col.pillar.ganColor}}">{{col.pillar.gan}}</view>
+              <view class="bazi-char" style="background-color: {{col.pillar.zhiColor}}">{{col.pillar.zhi}}</view>
+              <view class="bazi-wuxing">{{col.pillar.ganWuxing}}/{{col.pillar.zhiWuxing}}</view>
+            </block>
+            <block wx:else>
+              <view class="bazi-char bazi-unknown">未</view>
+              <view class="bazi-char bazi-unknown">知</view>
+              <view class="bazi-wuxing">时辰未填</view>
+            </block>
+          </view>
+        </view>
+
+        
+        <view class="wuxing-row">
+          <view class="wuxing-item" wx:for="{{bazi.wuxingStats}}" wx:key="name" wx:for-item="w">
+            <text class="wuxing-dot" style="background-color: {{w.color}}"></text>
+            <text class="wuxing-name">{{w.name}}</text>
+            <text class="wuxing-count">{{w.count}}</text>
+          </view>
+        </view>
+        <view class="bazi-note">{{bazi.note}}</view>
+      </view>
+
+      
+      <view class="mp-card" wx:if="{{lifeKline}}">
+        <view class="mp-card-head">
+          <text class="mp-card-title">人生K线 · 流年运势</text>
+          <text class="mp-card-tag">红进绿守 · 橙线为气运均线</text>
+        </view>
+        <view class="kline-chart-box">
+          <canvas canvas-id="klineChart" id="klineChart" class="kline-canvas" bindtouchstart="tapKline"></canvas>
+          
+          <view class="kline-now-marker" wx:if="{{klineReady && klineNowLeft >= 0}}" style="left: {{klineNowLeft}}px;">
+            <view class="kline-now-badge">今年</view>
+            <view class="kline-now-line"></view>
+          </view>
+        </view>
+        
+        <view class="kline-narrative">{{klineNarrative}}</view>
+      </view>
+
+      
+      <view class="mp-card">
+        <view class="mp-card-head">
+          <text class="mp-card-title">本周运势 · 大师批语</text>
+          <text class="mp-card-tag">{{weekRange}}</text>
+        </view>
+        <view class="weekly-loading" wx:if="{{weeklyLoading && weeklySections.length === 0}}">
+          <text class="weekly-loading-text">大师正在掐指推算本周气运…</text>
+        </view>
+        
+        <view class="sec-list" wx:if="{{weeklySections.length > 0}}">
+          <view class="sec-item" wx:for="{{weeklySections}}" wx:key="index" wx:for-item="sec"
+                style="border-left-color: {{sec.color}}">
+            <view class="sec-title" wx:if="{{sec.title}}" style="color: {{sec.color}}">
+              <text class="sec-dot" style="background-color: {{sec.color}}"></text>{{sec.title}}
+            </view>
+            <text class="sec-body">{{sec.body}}</text>
+          </view>
+        </view>
+        
+        <text class="weekly-text" wx:if="{{weeklySections.length === 0 && weeklyText}}">{{weeklyText}}</text>
+      </view>
+
+      
+      <view class="mp-card">
+        <view class="mp-card-head">
+          <text class="mp-card-title">六爻占卜 · 摇钱问卦</text>
+          <text class="mp-card-tag">三枚铜钱 · 摇六次起卦</text>
+        </view>
+
+        
+        <view class="liuyao-input-wrap">
+          <text class="liuyao-input-label">想占问的事</text>
+          <textarea class="liuyao-input" placeholder="写下你想问的一件事，如：本月该不该换工作？"
+                    value="{{liuyaoQuestion}}" bindinput="onLiuyaoInput"
+                    disabled="{{casting || liuyaoLoading}}"
+                    maxlength="60" auto-height />
+        </view>
+
+        
+        <view class="coin-stage">
+          <view class="coin {{coinFlip ? 'coin-flip' : ''}}" wx:for="{{coins}}" wx:key="*this" wx:for-item="c">
+            <text class="coin-face">{{c ? '字' : '背'}}</text>
+          </view>
+        </view>
+        <view class="cast-progress" wx:if="{{casting}}">第 {{castStep}} / 6 爻 · 铜钱落地中…</view>
+
+        <button class="liuyao-btn {{casting || liuyaoLoading ? 'liuyao-btn-disabled' : ''}}"
+                bindtap="startCasting" disabled="{{casting || liuyaoLoading}}">
+          {{casting ? '摇卦中…' : (castResult ? '再摇一卦' : '摇卦起课')}}
+        </button>
+
+        
+        <view class="yao-stack" wx:if="{{revealedYao.length > 0}}">
+          <view class="yao-line {{y.moving ? 'yao-moving' : ''}}" wx:for="{{revealedYao}}" wx:key="pos" wx:for-item="y">
+            <view class="yao-bar {{y.yang ? 'yao-yang' : 'yao-yin'}}">
+              <block wx:if="{{y.yang}}"><view class="yao-seg yao-seg-full"></view></block>
+              <block wx:else><view class="yao-seg yao-seg-half"></view><view class="yao-seg yao-seg-half"></view></block>
+            </view>
+            <text class="yao-label">{{y.label}}{{y.moving ? ' ●动' : ''}}</text>
+          </view>
+        </view>
+
+        
+        <view class="gua-result" wx:if="{{castResult}}">
+          <view class="gua-names">
+            <view class="gua-name-box">
+              <text class="gua-name-label">本卦</text>
+              <text class="gua-name-main">{{castResult.benGua.name}}</text>
+            </view>
+            <view class="gua-arrow" wx:if="{{castResult.bianGua}}">→</view>
+            <view class="gua-name-box" wx:if="{{castResult.bianGua}}">
+              <text class="gua-name-label">变卦</text>
+              <text class="gua-name-main">{{castResult.bianGua.name}}</text>
+            </view>
+          </view>
+          <text class="gua-summary">{{castResult.summary}}</text>
+        </view>
+
+        
+        <view class="liuyao-loading" wx:if="{{liuyaoLoading && liuyaoSections.length === 0}}">
+          <text class="liuyao-loading-text">卦已成，大师正在解卦…</text>
+        </view>
+        <view class="sec-list" wx:if="{{liuyaoSections.length > 0}}">
+          <view class="sec-item" wx:for="{{liuyaoSections}}" wx:key="index" wx:for-item="sec"
+                style="border-left-color: {{sec.color}}">
+            <view class="sec-title" wx:if="{{sec.title}}" style="color: {{sec.color}}">
+              <text class="sec-dot" style="background-color: {{sec.color}}"></text>{{sec.title}}
+            </view>
+            <text class="sec-body">{{sec.body}}</text>
+          </view>
+        </view>
+        <text class="liuyao-text" wx:if="{{liuyaoSections.length === 0 && liuyaoText}}">{{liuyaoText}}</text>
+      </view>
+
+    </block>
+
+    <view class="mp-footer">命理之说，信则添趣，参考而已 · 一切尽在自己手中</view>
+  </view>
+</scroll-view>

@@ -1,0 +1,48 @@
+<view class="container">
+  <view class="header">
+    <text class="title">功能模块</text>
+  </view>
+
+  <view class="module-grid" style="height: 439rpx; display: grid; box-sizing: border-box; position: relative; left: 0rpx; top: 10rpx">
+    
+    <view class="module-card" bindtap="navigateToBiorhythm">
+      <view class="module-icon">
+        <image src="/images/sin.png" style="width: 64rpx; height: 64rpx;"></image>
+      </view>
+      <text class="module-title">节律</text>
+      <text class="module-desc">显示您的生物节律及变化</text>
+    </view>
+
+    
+    <view class="module-card" bindtap="navigateToStats">
+      <view class="module-icon">
+        <image src="/images/list.png" style="width: 64rpx; height: 64rpx;"></image>
+      </view>
+      <text class="module-title">面板</text>
+      <text class="module-desc">记录您或他人的节律面板</text>
+    </view>
+
+    
+    <view class="module-card" bindtap="navigateToEvaluation" style="height: 212rpx; display: flex; box-sizing: border-box">
+      <view class="module-icon">
+        <image src="/images/AI-icon.png" style="width: 64rpx; height: 64rpx;"></image>
+      </view>
+      <text class="module-title">评估</text>
+      <text class="module-desc">AI评估和决策辅助</text>
+    </view>
+
+    
+    <view class="module-card" bindtap="navigateToSettings" style="height: 212rpx; display: flex; box-sizing: border-box">
+      <view class="module-icon">
+        <text class="module-emoji">🔮</text>
+      </view>
+      <text class="module-title">命盘</text>
+      <text class="module-desc">八字·K线·六爻 一窥玄机</text>
+    </view>
+  </view>
+  
+  
+  <view class="home-button-wrapper">
+    <button class="home-button" bindtap="navigateToIndex1">返回首页</button>
+  </view>
+</view> 

@@ -12,3 +12,10 @@ $RECYCLE.BIN/
 
 # Node.js
 node_modules/
+
+# Python
+__pycache__/
+*.pyc
+
+# Backup / build artifacts
+*.zip

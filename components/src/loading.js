@@ -2,13 +2,13 @@ Component({
   properties: {
     loadingType: {
       type: Number,
-      value: 2
+      value: 1
     }
   },
-  observers: {
-    'loadingType': function(val) {
-    },
+  data: {
+    
   },
   methods: {
+    
   }
 })
