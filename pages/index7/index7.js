@@ -245,6 +245,391 @@ Page({
     }
   },
 
+  shareLifeKline() {
+    if (!this.data.lifeKline || !this.data.lifeKline.points || !this.data.lifeKline.points.length) {
+      wx.showToast({ title: '暂无可分享的K线图', icon: 'none' });
+      return;
+    }
+
+    wx.showLoading({ title: '生成分享图...' });
+    const width = 750;
+    const height = 1450;
+    const scale = 2;
+    const query = wx.createSelectorQuery().in(this);
+
+    query.select('#klineShareCanvas')
+      .fields({ node: true, size: true })
+      .exec((res) => {
+        const canvas = res && res[0] && res[0].node;
+        if (!canvas) {
+          wx.hideLoading();
+          wx.showToast({ title: '分享图生成失败', icon: 'none' });
+          return;
+        }
+
+        const ctx = canvas.getContext('2d');
+        canvas.width = width * scale;
+        canvas.height = height * scale;
+        ctx.scale(scale, scale);
+
+        this.drawLifeKlineShareBase(ctx, width, height);
+        this.drawLifeKlineShareQRCode(canvas, ctx, width, height, () => {
+          this.exportLifeKlineShareImage(canvas, width, height, scale);
+        });
+      });
+  },
+
+  drawLifeKlineShareBase(ctx, width, height) {
+    const kline = this.data.lifeKline;
+    const point = kline.currentPoint || {};
+    const userName = this.data.userName || '未设置姓名';
+    const dateStr = fmtDate(new Date());
+    const trendText = kline.currentTrend === '上行' ? '红烛上行' : '绿烛守势';
+    const trendColor = kline.currentTrend === '上行' ? '#E53935' : '#07C160';
+
+    ctx.fillStyle = '#F5F7FA';
+    ctx.fillRect(0, 0, width, height);
+
+    const headerGradient = ctx.createLinearGradient(0, 0, width, 210);
+    headerGradient.addColorStop(0, '#07C160');
+    headerGradient.addColorStop(1, '#0D8F58');
+    ctx.fillStyle = headerGradient;
+    ctx.fillRect(0, 0, width, 210);
+
+    ctx.fillStyle = '#FFFFFF';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'alphabetic';
+    ctx.font = 'bold 52px Microsoft YaHei, sans-serif';
+    ctx.fillText('我的人生K线图', width / 2, 78);
+    ctx.font = '26px Microsoft YaHei, sans-serif';
+    ctx.fillText('一根烛火，一岁流年', width / 2, 124);
+
+    ctx.textAlign = 'left';
+    ctx.font = '28px Microsoft YaHei, sans-serif';
+    ctx.fillText(userName, 48, 178);
+    ctx.textAlign = 'right';
+    ctx.fillText(dateStr, width - 48, 178);
+
+    this.drawKlineRoundRect(ctx, 36, 242, width - 72, 560, 24, '#FFFFFF');
+
+    ctx.fillStyle = '#333333';
+    ctx.textAlign = 'left';
+    ctx.font = 'bold 34px Microsoft YaHei, sans-serif';
+    ctx.fillText('人生K线 · 流年运势', 68, 302);
+
+    ctx.textAlign = 'right';
+    ctx.font = '24px Microsoft YaHei, sans-serif';
+    ctx.fillStyle = '#07C160';
+    ctx.fillText(`${this.data.currentAge}周岁 · 虚岁${this.data.nominalAge}`, width - 68, 302);
+
+    this.drawKlineChartOnShare(ctx, kline, 76, 340, width - 152, 330);
+
+    ctx.fillStyle = '#FAFAF5';
+    this.drawKlineRoundRect(ctx, 68, 706, width - 136, 64, 14, '#FAFAF5');
+    ctx.fillStyle = '#555555';
+    ctx.textAlign = 'left';
+    ctx.font = '24px Microsoft YaHei, sans-serif';
+    const chartNote = `今年 ${point.age || kline.nominalAge}岁 · ${trendText} · 综合约 ${kline.currentFortune} 分`;
+    ctx.fillText(chartNote, 92, 748);
+
+    this.drawKlineRoundRect(ctx, 36, 832, width - 72, 250, 24, '#FFFFFF');
+    ctx.fillStyle = '#333333';
+    ctx.font = 'bold 32px Microsoft YaHei, sans-serif';
+    ctx.textAlign = 'left';
+    ctx.fillText('当前流年', 68, 892);
+
+    this.drawShareMetric(ctx, '走势', trendText, trendColor, 76, 928);
+    this.drawShareMetric(ctx, '流年', point.ganZhi || '未定', '#576B95', 278, 928);
+    this.drawShareMetric(ctx, '大运', point.daYun || '未定', '#FF9900', 480, 928);
+
+    const summaryText = `命理虚岁 ${this.data.nominalAge} 岁，${trendText}，综合约 ${kline.currentFortune} 分。`;
+    ctx.fillStyle = '#666666';
+    ctx.font = '25px Microsoft YaHei, sans-serif';
+    this.drawWrappedText(ctx, summaryText, 68, 1030, width - 136, 34, 2);
+
+    this.drawKlineRoundRect(ctx, 36, 1112, width - 72, 258, 24, '#FFFFFF');
+    ctx.fillStyle = '#333333';
+    ctx.font = 'bold 30px Microsoft YaHei, sans-serif';
+    ctx.textAlign = 'left';
+    ctx.fillText('扫码查看你的生物节律', 68, 1172);
+    ctx.fillStyle = '#777777';
+    ctx.font = '24px Microsoft YaHei, sans-serif';
+    this.drawWrappedText(ctx, '生成自己的生物节律曲线、命盘与人生K线图。', 68, 1218, 370, 34, 3);
+  },
+
+  drawKlineChartOnShare(ctx, kline, x, y, width, height) {
+    const points = kline.points || [];
+    if (!points.length) return;
+
+    const chartLeft = x + 38;
+    const chartTop = y + 16;
+    const chartWidth = width - 62;
+    const chartHeight = height - 56;
+    const minValue = 0;
+    const maxValue = 100;
+    const valueToY = (value) => chartTop + chartHeight - ((value - minValue) / (maxValue - minValue)) * chartHeight;
+    const slot = chartWidth / points.length;
+    const candleWidth = Math.max(12, Math.min(24, slot * 0.48));
+
+    ctx.strokeStyle = '#E8EAED';
+    ctx.lineWidth = 1;
+    ctx.font = '20px Microsoft YaHei, sans-serif';
+    ctx.fillStyle = '#999999';
+    ctx.textAlign = 'right';
+    ctx.textBaseline = 'middle';
+
+    for (let i = 0; i <= 4; i++) {
+      const value = minValue + (maxValue - minValue) * i / 4;
+      const lineY = valueToY(value);
+      ctx.beginPath();
+      ctx.moveTo(chartLeft, lineY);
+      ctx.lineTo(chartLeft + chartWidth, lineY);
+      ctx.stroke();
+      ctx.fillText(String(Math.round(value)), chartLeft - 8, lineY);
+    }
+
+    ctx.strokeStyle = '#DADCE0';
+    ctx.beginPath();
+    ctx.moveTo(chartLeft, chartTop);
+    ctx.lineTo(chartLeft, chartTop + chartHeight);
+    ctx.lineTo(chartLeft + chartWidth, chartTop + chartHeight);
+    ctx.stroke();
+
+    points.forEach((item, index) => {
+      const centerX = chartLeft + slot * index + slot / 2;
+      const openY = valueToY(item.open);
+      const closeY = valueToY(item.close);
+      const highY = valueToY(item.high);
+      const lowY = valueToY(item.low);
+      const isUp = item.close >= item.open;
+      const color = isUp ? '#E53935' : '#07C160';
+      const bodyTop = Math.min(openY, closeY);
+      const bodyHeight = Math.max(4, Math.abs(closeY - openY));
+
+      ctx.strokeStyle = color;
+      ctx.fillStyle = color;
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(centerX, highY);
+      ctx.lineTo(centerX, lowY);
+      ctx.stroke();
+      ctx.fillRect(centerX - candleWidth / 2, bodyTop, candleWidth, bodyHeight);
+
+      if (index === kline.todayIndex) {
+        ctx.save();
+        if (ctx.setLineDash) ctx.setLineDash([8, 8]);
+        ctx.strokeStyle = 'rgba(229,57,53,0.55)';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(centerX, chartTop - 4);
+        ctx.lineTo(centerX, chartTop + chartHeight);
+        ctx.stroke();
+        if (ctx.setLineDash) ctx.setLineDash([]);
+        ctx.restore();
+
+        this.drawKlineRoundRect(ctx, centerX - 34, chartTop - 34, 68, 28, 14, '#E53935');
+        ctx.fillStyle = '#FFFFFF';
+        ctx.font = '18px Microsoft YaHei, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('今年', centerX, chartTop - 20);
+      }
+    });
+
+    const maData = kline.maData || [];
+    if (maData.length) {
+      ctx.strokeStyle = '#FF9900';
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      maData.forEach((value, index) => {
+        const centerX = chartLeft + slot * index + slot / 2;
+        const centerY = valueToY(value);
+        if (index === 0) ctx.moveTo(centerX, centerY);
+        else ctx.lineTo(centerX, centerY);
+      });
+      ctx.stroke();
+    }
+
+    ctx.fillStyle = '#999999';
+    ctx.font = '20px Microsoft YaHei, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'alphabetic';
+    points.forEach((item, index) => {
+      if (index === 0 || index === kline.todayIndex || index === points.length - 1 || index % 4 === 0) {
+        const centerX = chartLeft + slot * index + slot / 2;
+        ctx.fillText(`${item.age}岁`, centerX, chartTop + chartHeight + 30);
+      }
+    });
+
+    ctx.fillStyle = '#E53935';
+    ctx.fillRect(chartLeft + chartWidth - 136, chartTop - 4, 18, 10);
+    ctx.fillStyle = '#666666';
+    ctx.textAlign = 'left';
+    ctx.font = '20px Microsoft YaHei, sans-serif';
+    ctx.fillText('进', chartLeft + chartWidth - 112, chartTop + 6);
+    ctx.fillStyle = '#07C160';
+    ctx.fillRect(chartLeft + chartWidth - 72, chartTop - 4, 18, 10);
+    ctx.fillStyle = '#666666';
+    ctx.fillText('守', chartLeft + chartWidth - 48, chartTop + 6);
+  },
+
+  drawShareMetric(ctx, label, value, color, x, y) {
+    this.drawKlineRoundRect(ctx, x, y, 170, 72, 16, '#F7F8FA');
+    ctx.fillStyle = '#888888';
+    ctx.font = '20px Microsoft YaHei, sans-serif';
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'alphabetic';
+    ctx.fillText(label, x + 18, y + 27);
+    ctx.fillStyle = color;
+    ctx.font = 'bold 25px Microsoft YaHei, sans-serif';
+    ctx.fillText(String(value), x + 18, y + 58);
+  },
+
+  drawLifeKlineShareQRCode(canvas, ctx, width, height, done) {
+    const qrSize = 190;
+    const qrX = width - 68 - qrSize;
+    const qrY = 1158;
+
+    const drawFallback = () => {
+      ctx.strokeStyle = '#DADCE0';
+      ctx.lineWidth = 2;
+      ctx.strokeRect(qrX, qrY, qrSize, qrSize);
+      ctx.fillStyle = '#999999';
+      ctx.font = '22px Microsoft YaHei, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('小程序码', qrX + qrSize / 2, qrY + qrSize / 2);
+      done();
+    };
+
+    try {
+      const qrImage = canvas.createImage();
+      qrImage.onload = () => {
+        this.drawKlineRoundRect(ctx, qrX - 14, qrY - 14, qrSize + 28, qrSize + 28, 16, '#FFFFFF');
+        ctx.drawImage(qrImage, qrX, qrY, qrSize, qrSize);
+        done();
+      };
+      qrImage.onerror = drawFallback;
+      qrImage.src = '/images/QR_code.jpg';
+    } catch (e) {
+      drawFallback();
+    }
+  },
+
+  exportLifeKlineShareImage(canvas, width, height, scale) {
+    wx.canvasToTempFilePath({
+      canvas,
+      width,
+      height,
+      destWidth: width * scale,
+      destHeight: height * scale,
+      fileType: 'jpg',
+      quality: 1,
+      success: (res) => {
+        wx.hideLoading();
+        this.openLifeKlineShareMenu(res.tempFilePath);
+      },
+      fail: (err) => {
+        wx.hideLoading();
+        console.error('人生K线分享图导出失败:', err);
+        wx.showToast({ title: '分享图导出失败', icon: 'none' });
+      }
+    });
+  },
+
+  openLifeKlineShareMenu(filePath) {
+    if (wx.showShareImageMenu) {
+      wx.showShareImageMenu({
+        path: filePath,
+        fail: (err) => {
+          if (err && err.errMsg && err.errMsg.indexOf('cancel') >= 0) return;
+          this.saveLifeKlineShareImage(filePath);
+        }
+      });
+      return;
+    }
+
+    this.saveLifeKlineShareImage(filePath);
+  },
+
+  saveLifeKlineShareImage(filePath) {
+    wx.getSetting({
+      success: (res) => {
+        if (res.authSetting['scope.writePhotosAlbum']) {
+          this.doSaveLifeKlineShareImage(filePath);
+          return;
+        }
+
+        wx.authorize({
+          scope: 'scope.writePhotosAlbum',
+          success: () => this.doSaveLifeKlineShareImage(filePath),
+          fail: () => {
+            wx.showModal({
+              title: '提示',
+              content: '需要授权保存图片到相册',
+              confirmText: '去授权',
+              success: (modalRes) => {
+                if (modalRes.confirm) wx.openSetting();
+              }
+            });
+          }
+        });
+      },
+      fail: () => this.doSaveLifeKlineShareImage(filePath)
+    });
+  },
+
+  doSaveLifeKlineShareImage(filePath) {
+    wx.saveImageToPhotosAlbum({
+      filePath,
+      success: () => wx.showToast({ title: '分享图已保存', icon: 'success' }),
+      fail: (err) => {
+        console.error('保存人生K线分享图失败:', err);
+        wx.showToast({ title: '保存失败', icon: 'none' });
+      }
+    });
+  },
+
+  drawKlineRoundRect(ctx, x, y, width, height, radius, fillStyle) {
+    ctx.fillStyle = fillStyle;
+    ctx.beginPath();
+    ctx.moveTo(x + radius, y);
+    ctx.lineTo(x + width - radius, y);
+    ctx.arcTo(x + width, y, x + width, y + radius, radius);
+    ctx.lineTo(x + width, y + height - radius);
+    ctx.arcTo(x + width, y + height, x + width - radius, y + height, radius);
+    ctx.lineTo(x + radius, y + height);
+    ctx.arcTo(x, y + height, x, y + height - radius, radius);
+    ctx.lineTo(x, y + radius);
+    ctx.arcTo(x, y, x + radius, y, radius);
+    ctx.closePath();
+    ctx.fill();
+  },
+
+  drawWrappedText(ctx, text, x, y, maxWidth, lineHeight, maxLines) {
+    const chars = String(text || '').split('');
+    let line = '';
+    let lines = 0;
+
+    for (let i = 0; i < chars.length; i++) {
+      const testLine = line + chars[i];
+      if (ctx.measureText(testLine).width > maxWidth && line) {
+        lines++;
+        if (maxLines && lines >= maxLines) {
+          ctx.fillText(line.slice(0, Math.max(0, line.length - 1)) + '…', x, y);
+          return;
+        }
+        ctx.fillText(line, x, y);
+        line = chars[i];
+        y += lineHeight;
+      } else {
+        line = testLine;
+      }
+    }
+
+    if (line) ctx.fillText(line, x, y);
+  },
+
   
   loadMingpan() {
     const birthday = wx.getStorageSync('currentBirthday') || null;

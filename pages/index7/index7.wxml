@@ -53,9 +53,15 @@
 
       
       <view class="mp-card" wx:if="{{lifeKline}}">
-        <view class="mp-card-head">
-          <text class="mp-card-title">人生K线 · 流年运势</text>
-          <text class="mp-card-tag">{{currentAge}}周岁 · 虚岁{{nominalAge}}</text>
+        <view class="mp-card-head kline-card-head">
+          <view class="kline-title-wrap">
+            <text class="mp-card-title">人生K线 · 流年运势</text>
+            <text class="mp-card-tag">{{currentAge}}周岁 · 虚岁{{nominalAge}}</text>
+          </view>
+          <button class="kline-share-btn" catchtap="shareLifeKline" aria-label="分享人生K线图">
+            <image class="kline-share-icon" src="/images/share.png" mode="aspectFit"></image>
+            <text>分享</text>
+          </button>
         </view>
         <view class="kline-chart-box">
           <canvas canvas-id="klineChart" id="klineChart" class="kline-canvas" bindtouchstart="tapKline"></canvas>
@@ -97,3 +103,5 @@
     <view class="mp-footer">命理之说，信则添趣，参考而已 · 一切尽在自己手中</view>
   </view>
 </scroll-view>
+
+<canvas type="2d" id="klineShareCanvas" canvas-id="klineShareCanvas" class="kline-share-canvas"></canvas>
