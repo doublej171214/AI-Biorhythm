@@ -1,0 +1,92 @@
+
+<view class="container" style="position: relative; left: 0rpx; top: -39rpx">
+  <view class="fixed-content">
+    <view class="header" style="position: relative; left: 14rpx; top: -139rpx">
+      <text class="title" style="position: relative; left: 0rpx; top: -1rpx; width: 270rpx; height: 60rpx; display: block; box-sizing: border-box; font-size: 50rpx">节律面板</text>
+      <button class="add-btn" bindtap="showAddBirthdayModal" disabled="{{birthdays.length >= 10}}" style="width: 224rpx; display: block; box-sizing: border-box; left: -135rpx; top: 624rpx; position: relative">
+        {{birthdays.length >= 10 ? '已达到上限' : '添加用户'}}
+      </button>
+    </view>
+
+    
+    <view class="charts-box" hidden="{{showAddModal}}">
+      <qiun-wx-ucharts
+        type="radar"
+        opts="{{opts}}"
+        chartData="{{chartData}}"
+        ontouch="{{true}}"
+        bindtap="tap"
+        id="radarChart"
+        style="position: relative; left: 0rpx; top: -212rpx"
+      />
+    </view>
+    
+    <view style="height: 4rpx; background-color: #e0e0e0; width: 722rpx; position: relative; top: -31rpx; left: 14rpx; display: block; box-sizing: border-box"></view>
+  </view>
+
+  <scroll-view class="scrollable-content" scroll-y="true" style="width: 754rpx; height: 562rpx; position: relative; left: 2rpx; top: 0rpx; display: block; box-sizing: border-box" scroll-top="{{scrollTop}}">
+    <view class="birthday-list" style="position: relative; left: 47rpx; top: 0rpx; height: auto; display: flex; box-sizing: border-box; width: 658rpx; flex-direction: column">
+      <view class="birthday-item" wx:for="{{birthdays}}" wx:key="index" style="height: 124rpx; display: block; box-sizing: border-box; background-color: #f7f8f1; border-radius: 15rpx; padding: 20rpx; box-shadow: 0 6rpx 16rpx rgba(0, 0, 0, 0.1); margin-bottom: 20rpx; border: 1rpx solid rgba(0, 0, 0, 0.05);">
+        <view class="birthday-info" bindtap="navigateToDetail" data-index="{{index}}">
+          <view class="avatar-container">
+            <image class="avatar" src="{{item.avatar || '/images/normal.png'}}" mode="aspectFill" style="width: 80rpx; height: 80rpx; border-radius: 50%; box-shadow: 0 2rpx 6rpx rgba(0, 0, 0, 0.15);"></image>
+          </view>
+          <view class="info-text">
+            <text class="name">{{item.name}}</text>
+            <text class="date">{{item.date}}</text>
+          </view>
+        </view>
+        <view class="button-group">
+          <button class="{{buttonStates[index].compareClass}}" bindtap="compareBirthday" data-index="{{index}}" disabled="{{buttonStates[index].compareDisabled}}" style="width: 102rpx; display: flex; box-sizing: border-box; left: 249rpx; top: -38rpx; font-size: 20rpx; position: relative; box-shadow: 0 2rpx 4rpx rgba(0, 0, 0, 0.15); border-radius: 8rpx; height: 45rpx; justify-content: center; align-items: center">显示</button>
+          <button class="delete-btn" bindtap="deleteBirthday" data-index="{{index}}" style="width: 102rpx; display: flex; box-sizing: border-box; left: 84rpx; top: -38rpx; font-size: 20rpx; position: relative; box-shadow: 0 2rpx 4rpx rgba(0, 0, 0, 0.15); border-radius: 8rpx; height: 45rpx; justify-content: center; align-items: center">删除</button>
+        </view>
+      </view>
+    </view>
+  </scroll-view>
+
+  
+  <view class="modal" wx:if="{{showAddModal}}">
+    <view class="modal-content">
+      <view class="modal-header">
+        <text>添加用户</text>
+        <view class="close-btn" bindtap="hideAddBirthdayModal">×</view>
+      </view>
+      <view class="modal-body">
+        <view class="input-group">
+          <text>姓名：</text>
+          <input type="text" placeholder="请输入姓名" bindinput="onNameInput" value="{{newBirthday.name}}" />
+        </view>
+        <view class="input-group">
+          <text>生日：</text>
+          <picker mode="date" value="{{newBirthday.date}}" bindchange="onDateChange">
+            <view class="picker">{{newBirthday.date || '请选择日期'}}</view>
+          </picker>
+        </view>
+        <view class="input-group">
+          <text>性别：</text>
+          <picker mode="selector" range="{{genderOptions}}" value="{{genderIndex}}" bindchange="onGenderChange">
+            <view class="picker">{{genderOptions[genderIndex]}}</view>
+          </picker>
+        </view>
+        <view class="input-group">
+          <text>时辰：</text>
+          <picker mode="selector" range="{{shichenOptions}}" value="{{shichenIndex}}" bindchange="onShichenChange">
+            <view class="picker">{{shichenOptions[shichenIndex]}}<text style="color:#999;font-size:22rpx;"> （选填）</text></view>
+          </picker>
+        </view>
+        <view class="input-group">
+          <text>出生地：</text>
+          <picker mode="multiSelector" range="{{birthPlaceColumns}}" value="{{birthPlaceValue}}" bindcolumnchange="onBirthPlaceColumnChange" bindchange="onBirthPlaceChange">
+            <view class="picker {{newBirthday.birthPlace ? '' : 'placeholder'}}">{{newBirthday.birthPlace || '请选择省份和城市'}}</view>
+          </picker>
+        </view>
+      </view>
+      <view class="modal-footer">
+        <button class="cancel-btn" bindtap="hideAddBirthdayModal">取消</button>
+        <button class="confirm-btn" bindtap="saveBirthday">确定</button>
+      </view>
+    </view>
+  </view>
+
+  <image class="info-icon" src="/images/notion2.png" bindtap="showInfoModal" animation="{{animationData}}" style="position: fixed; right: 20rpx; top: 56rpx; width: 45rpx; height: 45rpx; z-index: 100; left: 272rpx"></image>
+</view>

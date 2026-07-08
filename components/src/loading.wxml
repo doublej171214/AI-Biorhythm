@@ -1,0 +1,4 @@
+<view>
+  <!-- 所有loading组件已被移除 -->
+  <view class="loading-message">Loading...</view>
+</view>

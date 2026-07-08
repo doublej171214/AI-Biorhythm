@@ -1,0 +1,6 @@
+.loading-message {
+  text-align: center;
+  font-size: 28rpx;
+  color: #999;
+  padding: 30rpx 0;
+}

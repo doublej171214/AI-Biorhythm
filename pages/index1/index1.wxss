@@ -1,0 +1,180 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  height: 100vh;
+  background-color: #F8F8F8;
+  padding: 0 32rpx;
+  font-family: "Microsoft YaHei", "微软雅黑", sans-serif;
+}
+
+.brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  width: 100%;
+}
+
+.brand-text {
+  font-size: 80rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 20rpx;
+}
+
+.subtitle-container {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 20rpx;
+  padding: 0 40rpx;
+  box-sizing: border-box;
+}
+
+.subtitle-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10rpx;
+}
+
+.subtitle {
+  font-size: 32rpx;
+  color: #6e6e6e;
+  line-height: 1.6;
+  text-align: center;
+  font-weight: 500;
+  display: block;
+}
+
+.privacy {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 10%;
+}
+
+.privacy-button {
+  
+  font-size: 36rpx;
+  color: #c7c5c5;
+  background-color: #F8F8F8;
+  text-decoration: underline;
+  border-radius: 48rpx;
+  opacity: 1;
+  transition: opacity 0.3s;
+  text-align: center;
+}
+
+.privacy-button:active {
+  opacity: 0.7;
+}
+
+.actions {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 70%;
+}
+
+.continue-button {
+  width: 60%;
+  height: 100rpx;
+  background-color: #07C160;
+  color: #FFFFFF;
+  border-radius: 48rpx;
+  box-shadow: 0 8rpx 24rpx rgba(7, 193, 96, 0.3);
+  font-size: 40rpx;
+  font-weight: bold;
+  font-family: "Microsoft YaHei", "微软雅黑", sans-serif;
+  transition: transform 0.3s;
+  text-align: center;
+  line-height: 100rpx;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0;
+}
+
+.continue-button:active {
+  transform: scale(0.98);
+}
+
+.lottie-canvas {
+  width: 300px;
+  height: 300px;
+  margin-bottom: 20px;
+}
+
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+
+@keyframes slideInLeft {
+  from {
+    transform: translateX(-100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+
+@keyframes slideInRight {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20rpx);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+.fade-in {
+  opacity: 0;
+  animation: fadeIn 1.5s ease-in forwards;
+}
+
+.slide-in-left {
+  opacity: 0;
+  animation: slideInLeft 1s ease-out forwards;
+  animation-delay: 1.5s;
+}
+
+.slide-in-right {
+  opacity: 0;
+  animation: slideInRight 1s ease-out forwards;
+  animation-delay: 2s;
+}
+
+.fade-in-up {
+  opacity: 0;
+  animation: fadeInUp 1s ease-out forwards;
+  animation-delay: 3s;
+}

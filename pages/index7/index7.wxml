@@ -1,0 +1,110 @@
+
+<scroll-view scroll-y="true" class="mp-scroll">
+  <view class="mp-container">
+
+    
+    <view class="mp-pagehead">
+      <view class="mp-title-row">
+        <text class="mp-pagetitle">人生能量曲线</text>
+        <image class="info-icon" src="/images/notion2.png" bindtap="showInfoModal" animation="{{animationData}}"></image>
+      </view>
+      <text class="mp-pagesub">{{userName ? userName + ' 的人生能量曲线' : '读懂你的人生能量曲线'}}</text>
+    </view>
+
+    
+    <view class="mp-empty" wx:if="{{!hasBirthday}}">
+      <text class="mp-empty-emoji">🔮</text>
+      <text class="mp-empty-text">尚未录入生辰，暂无法生成分析。</text>
+      <button class="mp-empty-btn" bindtap="goAddBirthday">去录入生日</button>
+    </view>
+
+    <block wx:if="{{hasBirthday}}">
+
+      
+      <view class="mp-card" wx:if="{{bazi}}">
+        <view class="mp-card-head">
+          <text class="mp-card-title">五行特质 · 生辰解读</text>
+          <text class="mp-card-tag">{{bazi.shengXiao}}年 · 日主{{bazi.dayMaster}}（{{bazi.dayMasterWuxing}}）</text>
+        </view>
+
+        <view class="bazi-grid">
+          <view class="bazi-col" wx:for="{{bazi.pillarList}}" wx:key="label" wx:for-item="col">
+            <view class="bazi-col-label">{{col.label}}</view>
+            <block wx:if="{{col.pillar}}">
+              <view class="bazi-char" style="background-color: {{col.pillar.ganColor}}">{{col.pillar.gan}}</view>
+              <view class="bazi-char" style="background-color: {{col.pillar.zhiColor}}">{{col.pillar.zhi}}</view>
+              <view class="bazi-wuxing">{{col.pillar.ganWuxing}}/{{col.pillar.zhiWuxing}}</view>
+            </block>
+            <block wx:else>
+              <view class="bazi-char bazi-unknown">未</view>
+              <view class="bazi-char bazi-unknown">知</view>
+              <view class="bazi-wuxing">时辰未填</view>
+            </block>
+          </view>
+        </view>
+
+        
+        <view class="wuxing-row">
+          <view class="wuxing-item" wx:for="{{bazi.wuxingStats}}" wx:key="name" wx:for-item="w">
+            <text class="wuxing-dot" style="background-color: {{w.color}}"></text>
+            <text class="wuxing-name">{{w.name}}</text>
+            <text class="wuxing-count">{{w.count}}</text>
+          </view>
+        </view>
+        <view class="bazi-note">{{bazi.note}}</view>
+      </view>
+
+      
+      <view class="mp-card" wx:if="{{lifeKline}}">
+        <view class="mp-card-head kline-card-head">
+          <view class="kline-title-wrap">
+            <text class="mp-card-title">人生K线 · 能量趋势</text>
+            <text class="mp-card-tag">{{currentAge}}周岁 · 虚岁{{nominalAge}}</text>
+          </view>
+          <button class="kline-share-btn" catchtap="shareLifeKline" aria-label="分享人生K线图">
+            <image class="kline-share-icon" src="/images/share.png" mode="aspectFit"></image>
+            <text>分享</text>
+          </button>
+        </view>
+        <view class="kline-chart-box">
+          <canvas canvas-id="klineChart" id="klineChart" class="kline-canvas" bindtouchstart="tapKline"></canvas>
+          
+          <view class="kline-now-marker" wx:if="{{klineReady && klineNowLeft >= 0}}" style="left: {{klineNowLeft}}px;">
+            <view class="kline-now-badge">今年</view>
+            <view class="kline-now-line"></view>
+          </view>
+        </view>
+        
+        <view class="kline-narrative">{{klineNarrative}}</view>
+      </view>
+
+      
+      <view class="mp-card">
+        <view class="mp-card-head">
+          <text class="mp-card-title">本周状态 · 暖心提示</text>
+          <text class="mp-card-tag">{{weekRange}}</text>
+        </view>
+        <view class="weekly-loading" wx:if="{{weeklyLoading && weeklySections.length === 0}}">
+          <text class="weekly-loading-text">正在生成本周状态提示…</text>
+        </view>
+        
+        <view class="sec-list" wx:if="{{weeklySections.length > 0}}">
+          <view class="sec-item" wx:for="{{weeklySections}}" wx:key="index" wx:for-item="sec"
+                style="border-left-color: {{sec.color}}">
+            <view class="sec-title" wx:if="{{sec.title}}" style="color: {{sec.color}}">
+              <text class="sec-dot" style="background-color: {{sec.color}}"></text>{{sec.title}}
+            </view>
+            <text class="sec-body">{{sec.body}}</text>
+          </view>
+        </view>
+        
+        <text class="weekly-text" wx:if="{{weeklySections.length === 0 && weeklyText}}">{{weeklyText}}</text>
+      </view>
+
+    </block>
+
+    <view class="mp-footer">内容基于传统文化整理，仅供娱乐与自我参考 · 一切尽在自己手中</view>
+  </view>
+</scroll-view>
+
+<canvas type="2d" id="klineShareCanvas" canvas-id="klineShareCanvas" class="kline-share-canvas"></canvas>

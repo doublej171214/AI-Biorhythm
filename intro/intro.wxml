@@ -1,0 +1,48 @@
+
+<view class="container">
+  
+  <view class="feature-intro-title" style="position: fixed; left: 50%; transform: translateX(-50%); top: 120rpx; z-index: 100;">功能介绍</view>
+  
+  
+  <swiper class="swiper" current="{{currentPage}}" bindchange="onSwiperChange" circular="{{false}}" easing-function="easeInOutCubic">
+    <swiper-item wx:for="{{pages}}" wx:key="index" class="swiper-item">
+      <view class="page-content">
+        
+        <image 
+          class="page-image" 
+          src="{{item.imagePath}}" 
+          mode="aspectFit"
+          lazy-load="true"
+          style="position: relative; left: -2rpx; top: 60rpx"></image>
+        
+        
+        <view class="text-container">
+          <text class="title">{{item.title}}</text>
+          <text class="content">{{item.content}}</text>
+        </view>
+      </view>
+    </swiper-item>
+  </swiper>
+  
+  
+  <view class="footer">
+    
+    <view class="progress-container" style="width: 100%; display: flex; justify-content: center;">
+      
+      <view class="progress-dots" wx:if="{{currentPage !== pages.length-1}}">
+        <view 
+          wx:for="{{pages.length}}" 
+          wx:key="index" 
+          class="dot {{currentPage === index ? 'active' : ''}}"
+          data-index="{{index}}"
+          bindtap="goToPage"
+        ></view>
+      </view>
+      
+      
+      <view class="enter-icon-button" hover-class="button-hover" bindtap="nextPage" wx:if="{{currentPage === pages.length-1}}">
+        <image class="next-icon" src="/images/down.png" mode="aspectFit"></image>
+      </view>
+    </view>
+  </view>
+</view> 

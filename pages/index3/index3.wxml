@@ -1,0 +1,124 @@
+<scroll-view scroll-y="true" class="eval-scroll">
+  <view class="eval-container">
+    <view class="eval-pagehead">
+      <view class="eval-title-row">
+        <text class="eval-pagetitle">智能评估</text>
+        <image class="info-icon" src="/images/notion2.png" bindtap="showInfoModal" animation="{{animationData}}"></image>
+      </view>
+      <text class="eval-pagesub">{{userName ? userName + ' 的智能评估' : '结合个人特质与节律的智能评估'}}</text>
+    </view>
+
+    <view class="status-card">
+      <view class="status-title">{{userName ? userName + '的今日状态' : '今日状态'}}</view>
+      <view class="energy-bar">
+        <view class="energy-row"><text>体能</text><text>{{biorhythms.physical}}</text></view>
+        <view class="energy-track"><view class="energy-fill physical" style="width: {{biorhythms.physical}}%;"></view></view>
+      </view>
+      <view class="energy-bar">
+        <view class="energy-row"><text>情绪</text><text>{{biorhythms.emotional}}</text></view>
+        <view class="energy-track"><view class="energy-fill emotional" style="width: {{biorhythms.emotional}}%;"></view></view>
+      </view>
+      <view class="energy-bar">
+        <view class="energy-row"><text>智慧</text><text>{{biorhythms.intellectual}}</text></view>
+        <view class="energy-track"><view class="energy-fill intellectual" style="width: {{biorhythms.intellectual}}%;"></view></view>
+      </view>
+      <view class="energy-bar">
+        <view class="energy-row"><text>精神</text><text>{{biorhythms.spirit}}</text></view>
+        <view class="energy-track"><view class="energy-fill spirit" style="width: {{biorhythms.spirit}}%;"></view></view>
+      </view>
+      <view class="energy-bar">
+        <view class="energy-row"><text>美感</text><text>{{biorhythms.aesthetics}}</text></view>
+        <view class="energy-track"><view class="energy-fill aesthetics" style="width: {{biorhythms.aesthetics}}%;"></view></view>
+      </view>
+      <view class="energy-bar">
+        <view class="energy-row"><text>综合</text><text>{{biorhythms.average}}</text></view>
+        <view class="energy-track"><view class="energy-fill average" style="width: {{biorhythms.average}}%;"></view></view>
+      </view>
+    </view>
+
+    <view class="bazi-notice" wx:if="{{!baziReady}}">
+      <text class="notice-title">尚未读取到生辰解读数据</text>
+      <text class="notice-body">请先进入“人生能量曲线”完成生辰解读，评估模块会直接读取该结果。</text>
+      <button class="notice-btn" bindtap="goMingpan">去人生能量曲线</button>
+    </view>
+
+    <view class="liuyao-card">
+      <view class="card-head">
+        <text class="card-title">综合参考 · 结合特质与节律</text>
+        <text class="card-tag">读取特质 · 结合节律</text>
+      </view>
+
+      <view class="question-wrap">
+        <text class="question-label">想占问的事</text>
+        <textarea class="question-input"
+                  placeholder="写下你想问的一件事，如：本月该不该换工作？"
+                  value="{{liuyaoQuestion}}"
+                  bindinput="onLiuyaoInput"
+                  disabled="{{casting || evaluationLoading}}"
+                  maxlength="80"
+                  auto-height />
+      </view>
+
+      <view class="coin-stage">
+        <view class="coin {{coinFlip ? 'coin-flip' : ''}}" wx:for="{{coins}}" wx:key="*this" wx:for-item="c">
+          <image class="coin-img" src="{{c ? '/images/word.png' : '/images/back.png'}}" mode="aspectFit"></image>
+        </view>
+      </view>
+      <view class="cast-progress" wx:if="{{casting}}">第 {{castStep}} / 6 步 · 推演中...</view>
+
+      <button class="liuyao-btn {{casting || evaluationLoading || !baziReady ? 'liuyao-btn-disabled' : ''}}"
+              bindtap="startCasting"
+              disabled="{{casting || evaluationLoading || !baziReady}}">
+        {{casting ? '分析中...' : (castResult ? '重新分析' : '评估分析')}}
+      </button>
+
+      <view class="yao-stack" wx:if="{{revealedYao.length > 0}}">
+        <view class="yao-line {{y.moving ? 'yao-moving' : ''}}" wx:for="{{revealedYao}}" wx:key="pos" wx:for-item="y">
+          <view class="yao-bar {{y.yang ? 'yao-yang' : 'yao-yin'}}">
+            <block wx:if="{{y.yang}}"><view class="yao-seg yao-seg-full"></view></block>
+            <block wx:else><view class="yao-seg yao-seg-half"></view><view class="yao-seg yao-seg-half"></view></block>
+          </view>
+          <text class="yao-label">{{y.label}}{{y.moving ? ' ●动' : ''}}</text>
+        </view>
+      </view>
+
+      <view class="gua-result" wx:if="{{castResult}}">
+        <view class="gua-names">
+          <view class="gua-name-box">
+            <text class="gua-name-label">本卦</text>
+            <text class="gua-name-main">{{castResult.benGua.name}}</text>
+          </view>
+          <view class="gua-arrow" wx:if="{{castResult.bianGua}}">→</view>
+          <view class="gua-name-box" wx:if="{{castResult.bianGua}}">
+            <text class="gua-name-label">变卦</text>
+            <text class="gua-name-main">{{castResult.bianGua.name}}</text>
+          </view>
+        </view>
+        <text class="gua-summary">{{castResult.summary}}</text>
+      </view>
+
+      <view class="evaluation-loading" wx:if="{{evaluationLoading && evaluationSections.length === 0}}">
+        <text>已生成，正在结合特质和节律评估...</text>
+      </view>
+
+      <view class="section-list" wx:if="{{evaluationSections.length > 0}}">
+        <view class="section-item" wx:for="{{evaluationSections}}" wx:key="index" wx:for-item="sec">
+          <view class="section-tint" style="background: {{sec.color}};"></view>
+          <view class="section-accent" style="background: {{sec.color}};"></view>
+          <view class="section-head" wx:if="{{sec.title}}">
+            <view class="section-index" style="background: {{sec.color}};">{{sec.no}}</view>
+            <text class="section-title-text" style="color: {{sec.color}};">{{sec.title}}</text>
+            <view class="section-rule" style="background: {{sec.color}};"></view>
+          </view>
+          <view class="section-body">
+            <block wx:for="{{sec.bodyRich}}" wx:key="idx" wx:for-index="idx" wx:for-item="part">
+              <text class="{{part.bold ? 'body-strong' : ''}}">{{part.text}}</text>
+            </block>
+          </view>
+        </view>
+      </view>
+
+      <text class="evaluation-text" wx:if="{{evaluationSections.length === 0 && evaluationText}}">{{evaluationText}}</text>
+    </view>
+  </view>
+</scroll-view>

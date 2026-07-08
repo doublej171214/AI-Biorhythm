@@ -1,0 +1,70 @@
+
+<view class="container">
+  
+  <view class="animation-container">
+    <canvas 
+      type="2d" 
+      id="lottie-canvas" 
+      class="lottie-canvas" style="width: 333rpx; height: 333rpx; display: block; box-sizing: border-box; left: 0rpx; top: 0rpx">
+    </canvas>
+  </view>
+  
+  
+  <view class="header">
+    
+    
+  </view>
+  
+  
+  <view class="form-container {{showForm ? 'fade-in' : ''}}" style="position: relative; left: 10rpx; top: -39rpx">
+    <view class="input-group">
+      <text class="label">姓名</text>
+      <input class="input" type="text" placeholder="输入您的姓名，例如：小北" value="{{name}}" bindinput="onNameInput" maxlength="20"/>
+    </view>
+    
+    <view class="input-group">
+      <text class="label">生日</text>
+      <picker mode="date" value="{{birthdate}}" start="1900-01-01" end="2023-12-31" bindchange="onDateChange">
+        <view class="picker {{birthdate === '选择您的生日' ? 'placeholder' : ''}}">
+          {{birthdate}}
+        </view>
+      </picker>
+    </view>
+
+    <view class="input-group">
+      <text class="label">性别</text>
+      <picker mode="selector" range="{{genderOptions}}" value="{{genderIndex}}" bindchange="onGenderChange">
+        <view class="picker">
+          {{genderOptions[genderIndex]}}
+        </view>
+      </picker>
+    </view>
+
+    <view class="input-group">
+      <text class="label">出生时辰<text style="color:#999;font-size:24rpx;">（选填）</text></text>
+      <picker mode="selector" range="{{shichenOptions}}" value="{{shichenIndex}}" bindchange="onShichenChange">
+        <view class="picker {{shichenIndex === 0 ? 'placeholder' : ''}}">
+          {{shichenOptions[shichenIndex]}}
+        </view>
+      </picker>
+    </view>
+
+    <view class="input-group">
+      <text class="label">出生地<text style="color:#999;font-size:24rpx;">（选填）</text></text>
+      <picker mode="multiSelector" range="{{birthPlaceColumns}}" value="{{birthPlaceValue}}" bindcolumnchange="onBirthPlaceColumnChange" bindchange="onBirthPlaceChange">
+        <view class="picker {{birthPlace ? '' : 'placeholder'}}">
+          {{birthPlace || '请选择省份和城市'}}
+        </view>
+      </picker>
+    </view>
+
+    <button class="save-button {{isFormValid ? 'active' : 'inactive'}}" bindtap="saveBirthday" disabled="{{!isFormValid || isSubmitting}}">
+      {{isSubmitting ? '保存中...' : '保存'}}
+    </button>
+  </view>
+  
+  
+  <view class="footer">
+    <text class="footer-text">请输入姓名和生日，保存后将计算您的生物节律</text>
+  </view>
+</view>
